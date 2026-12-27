@@ -251,12 +251,16 @@
       display: flex; align-items: center; justify-content: flex-end; flex-shrink: 0;
     }
     .btn-mycard-icon {
-      width: 40px; height: 40px; border-radius: 12px;
-      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 48px; height: 44px; border-radius: 12px;
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
       background: var(--surface); color: var(--accent);
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-sm);
-      padding: 0; flex-shrink: 0;
+      padding: 4px 7px; flex-shrink: 0; line-height: 1;
+    }
+    .btn-mycard-icon span {
+      font-size: 9.5px; font-weight: 700; color: var(--text);
+      letter-spacing: 0.01em; white-space: nowrap;
     }
     .btn-mycard-icon:active { transform: scale(0.95); }
 
@@ -709,6 +713,43 @@
     }
     .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .modal-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin: 0; }
+    .preset-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .preset-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .preset-col-head {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-left: 2px;
+    }
+    .preset-col .chip-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .preset-col .chip-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
     .modal-footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
 
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1180,8 +1221,9 @@
           </div>
         </div>
         <div class="header-actions">
-          <button type="button" class="btn-mycard-icon" id="btn-open-mycard" aria-label="My Card" title="My Card">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="2"></circle><path d="M6.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2"></path><line x1="14.5" y1="9.5" x2="18.5" y2="9.5"></line><line x1="14.5" y1="13" x2="18.5" y2="13"></line></svg>
+          <button type="button" class="btn-mycard-icon" id="btn-open-mycard" aria-label="My Info" title="My Info">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="2"></circle><path d="M6.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2"></path><line x1="14.5" y1="9.5" x2="18.5" y2="9.5"></line><line x1="14.5" y1="13" x2="18.5" y2="13"></line></svg>
+            <span>My Info</span>
           </button>
         </div>
       </div>
@@ -1253,10 +1295,6 @@
             <h1 class="day-heading-title" id="selected-day-title">Today</h1>
             <div class="day-heading-sub tabular" id="selected-day-hours" style="display:none;"></div>
           </div>
-          <div class="day-heading-actions">
-            <button type="button" class="btn btn-sm" id="btn-open-shopping">Shopping</button>
-            <button type="button" class="btn btn-sm" id="btn-share-card">Share Card</button>
-          </div>
         </div>
 
         <div id="timeline-container" class="timeline-list" style="margin-bottom:12px;"></div>
@@ -1293,16 +1331,6 @@
           </div>
         </div>
 
-        <div class="summary-grid today-two">
-          <div class="card summary-item">
-            <span class="summary-label">Sessions</span>
-            <span class="summary-value tabular" id="sum-clients">0</span>
-          </div>
-          <div class="card summary-item">
-            <span class="summary-label">Booked Hrs</span>
-            <span class="summary-value tabular" id="sum-booked">0h</span>
-          </div>
-        </div>
       </section>
 
       <!-- WEEK VIEW -->
@@ -1774,28 +1802,22 @@
 
       <input type="hidden" id="block-id">
 
-      <!-- Quick Suggestions / Presets -->
+      <!-- 2-Column Work / Personal Event Selector -->
       <div class="field" id="quick-presets-wrap">
-        <span class="field-hint">Quick Suggestions</span>
-        <div class="chip-row" id="quick-presets">
-          <button type="button" class="chip-btn preset" data-preset="client">Client Session</button>
-          <button type="button" class="chip-btn preset" data-preset="meeting">Meeting / Consult</button>
-          <button type="button" class="chip-btn preset shopping-chip" data-preset="shopping">Shopping</button>
-          <button type="button" class="chip-btn preset" data-preset="kids">Kids / Family</button>
-          <button type="button" class="chip-btn preset" data-preset="workout">My Workout</button>
-          <button type="button" class="chip-btn preset" data-preset="break">Break / Lunch</button>
-          <button type="button" class="chip-btn preset" data-preset="admin">Admin / Follow-up</button>
-        </div>
-      </div>
-
-      <div class="field">
-        <span class="field-label">Category</span>
-        <div class="chip-row" id="block-category-chips">
-          <button type="button" class="chip-btn active" data-cat="client">Client</button>
-          <button type="button" class="chip-btn" data-cat="meeting">Meeting</button>
-          <button type="button" class="chip-btn" data-cat="personal">Personal / Family</button>
-          <button type="button" class="chip-btn" data-cat="admin">Workout / Admin</button>
-          <button type="button" class="chip-btn" data-cat="shopping">Shopping</button>
+        <div class="preset-cols" id="quick-presets">
+          <div class="preset-col">
+            <span class="preset-col-head">Work</span>
+            <button type="button" class="chip-btn preset active" data-preset="client">Client Session</button>
+            <button type="button" class="chip-btn preset" data-preset="meeting">Consult / Meeting</button>
+            <button type="button" class="chip-btn preset" data-preset="admin">Admin / Follow-up</button>
+            <button type="button" class="chip-btn preset" data-preset="break">Break / Lunch</button>
+          </div>
+          <div class="preset-col">
+            <span class="preset-col-head">Personal</span>
+            <button type="button" class="chip-btn preset" data-preset="kids">Family / Activities</button>
+            <button type="button" class="chip-btn preset" data-preset="workout">My Workout</button>
+            <button type="button" class="chip-btn preset shopping-chip" data-preset="shopping">Shopping</button>
+          </div>
         </div>
       </div>
 
@@ -2838,8 +2860,6 @@
           stBadge.style.display = 'none';
         }
 
-        document.getElementById('sum-clients').textContent = String(stats.clientCount);
-        document.getElementById('sum-booked').textContent = formatCompactHours(stats.bookedMinutes);
 
         const onTimeToday = instances.filter((x) => isOnTimeOnDate(x.block, selectedDate)).length;
         const hasRate = (Number(state.settings.hourlyRate) || 0) > 0 || stats.totalComm > 0;
@@ -2950,7 +2970,6 @@
 
         const shopTotal = state.shoppingItems.length;
         const shopDone = state.shoppingItems.filter((x) => x.checked).length;
-        document.getElementById('btn-open-shopping').textContent = shopTotal > 0 ? 'Shop ' + shopDone + '/' + shopTotal : 'Shopping';
 
         const fabBtn = document.getElementById('btn-fab-add');
         if (fabBtn) fabBtn.classList.toggle('hidden', activeTab !== 'today' && activeTab !== 'week');
@@ -3674,8 +3693,22 @@
         sel.innerHTML = '<option value="">No linked client</option>' +
           sorted.map((c) => '<option value="' + escapeHtml(c.id) + '"' + (c.id === selectedId ? ' selected' : '') + '>' + escapeHtml(c.name) + '</option>').join('');
       }
+      let modalPreset = 'client';
+      function inferPresetFromBlock(cat, title) {
+        const t = String(title || '').toLowerCase();
+        if (cat === 'client') return 'client';
+        if (cat === 'meeting') return 'meeting';
+        if (cat === 'shopping') return 'shopping';
+        if (cat === 'personal') return t.includes('workout') ? 'workout' : 'kids';
+        if (cat === 'admin') {
+          if (t.includes('break') || t.includes('lunch')) return 'break';
+          if (t.includes('workout')) return 'workout';
+          return 'admin';
+        }
+        return 'client';
+      }
       function syncCategoryUI() {
-        document.querySelectorAll('#block-category-chips .chip-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === modalCategory));
+        document.querySelectorAll('#quick-presets [data-preset]').forEach((b) => b.classList.toggle('active', b.dataset.preset === modalPreset));
         document.getElementById('block-client-field').style.display = (modalCategory === 'client' || modalCategory === 'meeting') ? 'flex' : 'none';
         document.getElementById('block-comm-field').style.display = modalCategory === 'client' ? 'flex' : 'none';
         document.getElementById('btn-use-studio-addr').style.display = state.settings.studioAddress ? 'inline-flex' : 'none';
@@ -3704,6 +3737,7 @@
         document.getElementById('block-start').value = startVal;
         document.getElementById('block-end').value = minToTime(Math.min(1439, timeToMin(startVal) + dur));
         modalCategory = options.category || 'client';
+        modalPreset = inferPresetFromBlock(modalCategory, options.title || '');
         populateClientSelect(options.clientId || '');
         const pre = options.clientId ? getClientById(options.clientId) : null;
         document.getElementById('block-title').value = options.title || (pre ? pre.name : '');
@@ -3727,11 +3761,12 @@
         if (!b) return;
         document.getElementById('block-modal-title').textContent = 'Edit Event';
         document.getElementById('block-id').value = b.id;
-        document.getElementById('quick-presets-wrap').style.display = 'none';
+        document.getElementById('quick-presets-wrap').style.display = 'flex';
         document.getElementById('block-date').value = b.date;
         document.getElementById('block-start').value = b.start;
         document.getElementById('block-end').value = b.end;
         modalCategory = b.category || 'client';
+        modalPreset = inferPresetFromBlock(modalCategory, b.title || '');
         populateClientSelect(b.clientId || '');
         document.getElementById('block-title').value = b.title || '';
         document.getElementById('block-location').value = b.location || '';
@@ -3955,7 +3990,6 @@
         selectedDate = btn.dataset.selectDate; renderToday();
       });
       document.getElementById('btn-fab-add').addEventListener('click', () => openAddBlockModal());
-      document.getElementById('btn-open-shopping').addEventListener('click', openShoppingModal);
       document.getElementById('perf-pay-tile').addEventListener('click', () => {
         if ((Number(state.settings.hourlyRate) || 0) <= 0) switchTab('settings');
       });
@@ -4010,12 +4044,13 @@
         const btn = e.target.closest('[data-preset]'); if (!btn) return;
         const p = btn.dataset.preset;
         if (p === 'shopping') { closeModal('block-modal'); openShoppingModal(); return; }
+        modalPreset = p;
         const startVal = document.getElementById('block-start').value || '09:00';
         const setDur = (m) => { document.getElementById('block-end').value = minToTime(Math.min(1439, timeToMin(startVal) + m)); };
         if (p === 'client') { modalCategory = 'client'; document.getElementById('block-title').value = 'Client Session'; setDur(Number(state.settings.defaultDuration) || 60); if (state.settings.studioAddress) document.getElementById('block-location').value = state.settings.studioAddress; }
-        else if (p === 'meeting') { modalCategory = 'meeting'; document.getElementById('block-title').value = 'Meeting / Consult'; setDur(45); if (state.settings.studioAddress) document.getElementById('block-location').value = state.settings.studioAddress; }
-        else if (p === 'kids') { modalCategory = 'personal'; document.getElementById('block-title').value = 'Kids / Family'; setDur(60); }
-        else if (p === 'workout') { modalCategory = 'admin'; document.getElementById('block-title').value = 'My Workout'; setDur(60); }
+        else if (p === 'meeting') { modalCategory = 'meeting'; document.getElementById('block-title').value = 'Consult / Meeting'; setDur(45); if (state.settings.studioAddress) document.getElementById('block-location').value = state.settings.studioAddress; }
+        else if (p === 'kids') { modalCategory = 'personal'; document.getElementById('block-title').value = 'Family / Activities'; setDur(60); }
+        else if (p === 'workout') { modalCategory = 'personal'; document.getElementById('block-title').value = 'My Workout'; setDur(60); }
         else if (p === 'break') { modalCategory = 'admin'; document.getElementById('block-title').value = 'Break / Lunch'; setDur(45); }
         else if (p === 'admin') { modalCategory = 'admin'; document.getElementById('block-title').value = 'Admin / Follow-up'; setDur(30); }
         syncCategoryUI();
@@ -4063,7 +4098,6 @@
       });
 
       // Share card modal
-      document.getElementById('btn-share-card').addEventListener('click', () => { renderShareCard(); openModal('share-modal'); });
       document.getElementById('toggle-share-names').addEventListener('click', (e) => {
         shareShowNames = !shareShowNames; e.currentTarget.classList.toggle('on', shareShowNames);
         e.currentTarget.setAttribute('aria-checked', shareShowNames ? 'true' : 'false'); renderShareCard();
@@ -4340,10 +4374,6 @@
       document.querySelectorAll('[data-close-modal]').forEach((btn) => btn.addEventListener('click', () => closeModal(btn.dataset.closeModal)));
       document.querySelectorAll('.modal-backdrop').forEach((bd) => bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); }));
 
-      document.getElementById('block-category-chips').addEventListener('click', (e) => {
-        const b = e.target.closest('[data-cat]'); if (!b) return;
-        modalCategory = b.dataset.cat; syncCategoryUI();
-      });
       document.getElementById('block-client-select').addEventListener('change', (e) => {
         const cid = e.target.value, titleInput = document.getElementById('block-title');
         if (cid && !titleInput.value.trim()) { const c = getClientById(cid); if (c) titleInput.value = c.name; }
