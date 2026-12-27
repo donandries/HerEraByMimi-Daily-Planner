@@ -229,30 +229,36 @@
       background: var(--bg); border-bottom: 1px solid var(--border);
       padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 9px;
     }
-    .header-inner { display: flex; flex-direction: column; gap: 8px; }
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .header-inner { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .brand-mark {
-      width: 42px; height: 42px; border-radius: 12px; overflow: hidden;
+      width: 40px; height: 40px; border-radius: 12px; overflow: hidden;
       background: #0c1322; border: 1px solid var(--border-strong); flex-shrink: 0;
       box-shadow: var(--shadow-sm);
     }
     .brand-mark img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .brand-text { min-width: 0; flex: 1; }
     .brand-title {
-      font-family: var(--font-display); font-size: 16.5px; font-weight: 700;
-      letter-spacing: -0.02em; line-height: 1.2;
+      font-family: var(--font-display); font-size: 15.5px; font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.18;
       white-space: normal; overflow-wrap: break-word;
     }
     .brand-subtitle {
-      font-size: 12px; color: var(--text-muted); font-weight: 500;
-      white-space: normal; line-height: 1.25; margin-top: 2px;
+      font-size: 11.5px; color: var(--text-muted); font-weight: 500;
+      white-space: normal; line-height: 1.22; margin-top: 2px;
     }
     .header-actions {
-      display: flex; align-items: center; justify-content: flex-end; gap: 6px;
-      padding-top: 1px;
+      display: flex; align-items: center; justify-content: flex-end; flex-shrink: 0;
     }
-    .header-actions .btn-sm { padding: 5px 11px; border-radius: var(--radius-full); font-size: 11.5px; }
-    .header-actions .btn-icon { width: 30px; height: 30px; border-radius: var(--radius-full); }
+    .btn-mycard-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--surface); color: var(--accent);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      padding: 0; flex-shrink: 0;
+    }
+    .btn-mycard-icon:active { transform: scale(0.95); }
 
     button, .btn-link {
       font-family: inherit; font-size: var(--font-sm); font-weight: 600;
@@ -329,6 +335,7 @@
     .goal-sub { display: flex; align-items: center; justify-content: space-between; font-size: var(--font-xs); color: var(--text-muted); }
 
     .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .summary-grid.today-two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; margin-bottom: 12px; }
     .summary-item { padding: 11px 12px; display: flex; flex-direction: column; gap: 2px; }
     .summary-label { font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .summary-value { font-size: var(--font-kpi); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--text); }
@@ -1173,9 +1180,8 @@
           </div>
         </div>
         <div class="header-actions">
-          <button type="button" class="btn btn-sm" id="btn-open-mycard">My Card</button>
-          <button type="button" class="btn-icon bordered" id="btn-quick-theme" title="Switch theme" aria-label="Switch theme">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <button type="button" class="btn-mycard-icon" id="btn-open-mycard" aria-label="My Card" title="My Card">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="2"></circle><path d="M6.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2"></path><line x1="14.5" y1="9.5" x2="18.5" y2="9.5"></line><line x1="14.5" y1="13" x2="18.5" y2="13"></line></svg>
           </button>
         </div>
       </div>
@@ -1202,38 +1208,6 @@
 
         <div class="card week-strip-card">
           <div class="week-strip" id="week-strip"></div>
-        </div>
-
-        <div class="card goal-card" id="today-perf-card">
-          <div class="goal-head">
-            <span class="goal-title">Daily Progress</span>
-            <span class="perf-pill" id="perf-verdict-pill">Ready</span>
-          </div>
-          <div class="tick-bar-track">
-            <div class="tick-bar-fill" id="daily-goal-fill" style="width:0%;"></div>
-            <span class="tick-mark t25"></span>
-            <span class="tick-mark t50"></span>
-            <span class="tick-mark t75"></span>
-          </div>
-          <div class="goal-sub tabular">
-            <span id="daily-goal-text">0 / 4 sessions</span>
-            <span id="daily-goal-left" style="display:none;"></span>
-            <span id="daily-goal-pct">0%</span>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <div class="encourage-msg" id="perf-verdict-text">Ready when you are.</div>
-            <span class="badge-streak tabular" id="today-streak-badge" style="display:none;">0-day streak</span>
-          </div>
-          <div id="daily-encourage-msg" style="display:none;"></div>
-          <div class="perf-metrics-row tabular">
-            <span class="perf-chip">Done <strong id="perf-done-val">0/0</strong></span>
-            <span class="perf-chip">On Time <strong id="perf-ontime-val">0</strong></span>
-            <span class="perf-chip pay-chip" id="perf-pay-tile" title="Tap to set hourly rate in Settings">Est. Pay <strong id="perf-pay-val">—</strong> <span id="perf-pay-sub" style="color:var(--text-muted); font-size:10.5px;"></span></span>
-          </div>
-          <div class="perf-note-row">
-            <input type="text" id="today-daily-note" class="perf-note-input" maxlength="240" placeholder="Quick note or follow-up for today...">
-            <button type="button" class="btn btn-sm" id="btn-save-daily-note" style="flex-shrink:0;">Save</button>
-          </div>
         </div>
 
         <div class="card shift-strip" id="today-shift-card">
@@ -1269,7 +1243,57 @@
           </div>
         </div>
 
-        <div class="summary-grid">
+        <div id="conflict-banner" class="conflict-banner" style="display:none;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span id="conflict-banner-text">Schedule overlap detected</span>
+        </div>
+
+        <div class="day-heading-row" style="margin-top:4px;">
+          <div>
+            <h1 class="day-heading-title" id="selected-day-title">Today</h1>
+            <div class="day-heading-sub tabular" id="selected-day-hours" style="display:none;"></div>
+          </div>
+          <div class="day-heading-actions">
+            <button type="button" class="btn btn-sm" id="btn-open-shopping">Shopping</button>
+            <button type="button" class="btn btn-sm" id="btn-share-card">Share Card</button>
+          </div>
+        </div>
+
+        <div id="timeline-container" class="timeline-list" style="margin-bottom:12px;"></div>
+
+        <div class="card goal-card" id="today-perf-card">
+          <div class="goal-head">
+            <span class="goal-title">Daily Progress</span>
+            <span class="perf-pill" id="perf-verdict-pill">Ready</span>
+          </div>
+          <div class="tick-bar-track">
+            <div class="tick-bar-fill" id="daily-goal-fill" style="width:0%;"></div>
+            <span class="tick-mark t25"></span>
+            <span class="tick-mark t50"></span>
+            <span class="tick-mark t75"></span>
+          </div>
+          <div class="goal-sub tabular">
+            <span id="daily-goal-text">0 / 4 sessions</span>
+            <span id="daily-goal-left" style="display:none;"></span>
+            <span id="daily-goal-pct">0%</span>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div class="encourage-msg" id="perf-verdict-text">Ready when you are.</div>
+            <span class="badge-streak tabular" id="today-streak-badge" style="display:none;">0-day streak</span>
+          </div>
+          <div id="daily-encourage-msg" style="display:none;"></div>
+          <div class="perf-metrics-row tabular">
+            <span class="perf-chip">Done <strong id="perf-done-val">0/0</strong></span>
+            <span class="perf-chip">On Time <strong id="perf-ontime-val">0</strong></span>
+            <span class="perf-chip pay-chip" id="perf-pay-tile" title="Tap to set hourly rate in Settings">Est. Pay <strong id="perf-pay-val">—</strong> <span id="perf-pay-sub" style="color:var(--text-muted); font-size:10.5px;"></span></span>
+          </div>
+          <div class="perf-note-row">
+            <input type="text" id="today-daily-note" class="perf-note-input" maxlength="240" placeholder="Quick note or follow-up for today...">
+            <button type="button" class="btn btn-sm" id="btn-save-daily-note" style="flex-shrink:0;">Save</button>
+          </div>
+        </div>
+
+        <div class="summary-grid today-two">
           <div class="card summary-item">
             <span class="summary-label">Sessions</span>
             <span class="summary-value tabular" id="sum-clients">0</span>
@@ -1278,29 +1302,7 @@
             <span class="summary-label">Booked Hrs</span>
             <span class="summary-value tabular" id="sum-booked">0h</span>
           </div>
-          <div class="card summary-item">
-            <span class="summary-label">Open Hrs</span>
-            <span class="summary-value tabular" id="sum-open">14h</span>
-          </div>
         </div>
-
-        <div id="conflict-banner" class="conflict-banner" style="display:none;">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-          <span id="conflict-banner-text">Schedule overlap detected</span>
-        </div>
-
-        <div class="day-heading-row">
-          <div>
-            <h1 class="day-heading-title" id="selected-day-title">Today</h1>
-            <div class="day-heading-sub tabular" id="selected-day-hours">Working hours</div>
-          </div>
-          <div class="day-heading-actions">
-            <button type="button" class="btn btn-sm" id="btn-open-shopping">Shopping</button>
-            <button type="button" class="btn btn-sm" id="btn-share-card">Share Card</button>
-          </div>
-        </div>
-
-        <div id="timeline-container" class="timeline-list"></div>
       </section>
 
       <!-- WEEK VIEW -->
@@ -2838,7 +2840,6 @@
 
         document.getElementById('sum-clients').textContent = String(stats.clientCount);
         document.getElementById('sum-booked').textContent = formatCompactHours(stats.bookedMinutes);
-        document.getElementById('sum-open').textContent = formatCompactHours(stats.openMinutes);
 
         const onTimeToday = instances.filter((x) => isOnTimeOnDate(x.block, selectedDate)).length;
         const hasRate = (Number(state.settings.hourlyRate) || 0) > 0 || stats.totalComm > 0;
@@ -3947,14 +3948,6 @@
 
       /* EVENTS */
       document.querySelectorAll('.nav-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-      document.getElementById('btn-quick-theme').addEventListener('click', () => {
-        const order = ['auto', 'midnight', 'oled', 'daylight'];
-        state.settings.theme = order[(order.indexOf(state.settings.theme) + 1) % order.length];
-        saveState(); applyAppearance();
-        const t = state.settings.theme;
-        const lbl = t === 'auto' ? 'Auto (' + (resolveEffectiveTheme('auto') === 'daylight' ? 'Daylight' : 'Midnight') + ')' : (t === 'oled' ? 'OLED Black' : t.charAt(0).toUpperCase() + t.slice(1));
-        showToast('Theme: ' + lbl);
-      });
       document.getElementById('btn-prev-week').addEventListener('click', () => { selectedDate = addDays(selectedDate, -7); renderToday(); });
       document.getElementById('btn-next-week').addEventListener('click', () => { selectedDate = addDays(selectedDate, 7); renderToday(); });
       document.getElementById('week-strip').addEventListener('click', (e) => {
