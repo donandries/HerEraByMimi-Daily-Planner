@@ -1,0 +1,30 @@
+{
+  "name": "Her Era by Mimi Daily Planner",
+  "short_name": "Her Era",
+  "description": "Daily planner, client scheduler, and studio toolkit for Mimi Andries DPT · Life Coach",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c1322",
+  "theme_color": "#2d8a80",
+  "categories": [
+    "productivity",
+    "fitness",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
