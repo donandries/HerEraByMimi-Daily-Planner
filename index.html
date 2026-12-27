@@ -688,15 +688,56 @@
     .dow-chip { height: 36px; border-radius: var(--radius-xs); border: 1px solid var(--border); background: var(--bg); color: var(--text-secondary); font-size: var(--font-xs); font-weight: 700; }
     .dow-chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 
-    /* Shopping List */
-    .shop-list { display: flex; flex-direction: column; gap: 7px; max-height: 280px; overflow-y: auto; }
-    .shop-item {
-      display: flex; align-items: center; gap: 10px; padding: 9px 11px;
-      border-radius: var(--radius-xs); background: var(--bg); border: 1px solid var(--border);
+    /* Shopping */
+    .shop-section-lbl {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 5px;
     }
-    .shop-item.checked .shop-item-text { text-decoration: line-through; color: var(--text-muted); }
-    .shop-item-text { flex: 1; font-size: var(--font-sm); font-weight: 600; word-break: break-word; }
-    .shop-add-row { display: flex; gap: 7px; }
+    .shop-recipe-row {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .shop-recipe-row::-webkit-scrollbar { display: none; }
+    .shop-recipe-pill {
+      flex-shrink: 0; padding: 7px 11px; border-radius: var(--radius-full);
+      border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent);
+      font-size: 12px; font-weight: 700; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .shop-recipe-pill:hover { border-color: var(--accent); }
+    .shop-add-row { display: flex; gap: 7px; align-items: center; }
+    .shop-plus-btn {
+      width: 44px; height: 42px; flex-shrink: 0; padding: 0;
+      border-radius: var(--radius-xs); background: var(--accent); color: var(--accent-fg);
+      border: none; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 700; line-height: 1;
+    }
+    .shop-plus-btn:hover { background: var(--accent-hover); }
+    .shop-list { display: flex; flex-direction: column; gap: 6px; max-height: 290px; overflow-y: auto; }
+    .shop-item {
+      display: flex; align-items: center; gap: 10px; padding: 9px 10px;
+      border-radius: var(--radius-xs); background: var(--bg); border: 1px solid var(--border);
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+    .shop-item.checked { opacity: 0.62; background: var(--surface-muted); }
+    .shop-item.checked .shop-item-text { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--text-muted); }
+    .shop-checkbox {
+      width: 26px; height: 26px; border-radius: 5px; flex-shrink: 0; padding: 0;
+      border: 2px solid var(--border-strong); background: transparent; color: transparent;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .shop-checkbox.checked {
+      background: var(--accent); border-color: var(--accent); color: var(--accent-fg);
+    }
+    .shop-item-text { flex: 1; font-size: var(--font-sm); font-weight: 600; word-break: break-word; cursor: pointer; }
+    .shop-add-more-row {
+      width: 100%; display: flex; align-items: center; gap: 9px; padding: 8px 10px;
+      border-radius: var(--radius-xs); border: 1px dashed var(--border-strong);
+      background: transparent; color: var(--text-muted); font-size: var(--font-sm); font-weight: 600;
+      text-align: left;
+    }
+    .shop-add-more-row:hover { border-color: var(--accent); color: var(--accent); }
 
     .share-canvas-wrap {
       width: 100%; display: flex; justify-content: center; background: var(--bg);
@@ -1384,7 +1425,7 @@
               <label class="check-pill"><input type="checkbox" value="meeting">Meeting</label>
               <label class="check-pill"><input type="checkbox" value="admin">Workout / Admin</label>
               <label class="check-pill"><input type="checkbox" value="personal">Personal / Family</label>
-              <label class="check-pill"><input type="checkbox" value="shopping">Shopping List</label>
+              <label class="check-pill"><input type="checkbox" value="shopping">Shopping</label>
             </div>
           </div>
         </div>
@@ -1462,7 +1503,7 @@
         <div class="chip-row" id="quick-presets">
           <button type="button" class="chip-btn preset" data-preset="client">Client Session</button>
           <button type="button" class="chip-btn preset" data-preset="meeting">Meeting / Consult</button>
-          <button type="button" class="chip-btn preset shopping-chip" data-preset="shopping">Shopping List</button>
+          <button type="button" class="chip-btn preset shopping-chip" data-preset="shopping">Shopping</button>
           <button type="button" class="chip-btn preset" data-preset="kids">Kids / Family</button>
           <button type="button" class="chip-btn preset" data-preset="workout">My Workout</button>
           <button type="button" class="chip-btn preset" data-preset="break">Break / Lunch</button>
@@ -1477,7 +1518,7 @@
           <button type="button" class="chip-btn" data-cat="meeting">Meeting</button>
           <button type="button" class="chip-btn" data-cat="personal">Personal / Family</button>
           <button type="button" class="chip-btn" data-cat="admin">Workout / Admin</button>
-          <button type="button" class="chip-btn" data-cat="shopping">Shopping List</button>
+          <button type="button" class="chip-btn" data-cat="shopping">Shopping</button>
         </div>
       </div>
 
@@ -1574,13 +1615,13 @@
     </form>
   </div>
 
-  <!-- INTERACTIVE SHOPPING LIST MODAL -->
+  <!-- INTERACTIVE SHOPPING MODAL -->
   <div class="modal-backdrop" id="shopping-modal" role="dialog" aria-modal="true" aria-labelledby="shopping-modal-title">
     <div class="modal-sheet">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title" id="shopping-modal-title">Shopping List</h2>
-          <div class="field-hint tabular" id="shop-progress-text">0 / 0 checked</div>
+          <h2 class="modal-title" id="shopping-modal-title">Shopping</h2>
+          <div class="field-hint tabular" id="shop-progress-text">0 / 0 in basket</div>
         </div>
         <button type="button" class="btn-icon" data-close-modal="shopping-modal" aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -1591,21 +1632,34 @@
         <div class="tick-bar-fill" id="shop-progress-bar" style="width:0%;"></div>
       </div>
 
-      <form class="shop-add-row" id="shop-add-form">
-        <input type="text" id="shop-item-input" class="input" maxlength="80" placeholder="Add an item..." autocomplete="off">
-        <button type="submit" class="btn btn-primary">Add</button>
-      </form>
-
-      <div class="chip-row" id="shop-suggestions">
-        <button type="button" class="chip-btn" data-shop-add="Milk">Milk</button>
-        <button type="button" class="chip-btn" data-shop-add="Eggs">Eggs</button>
-        <button type="button" class="chip-btn" data-shop-add="Fruit">Fruit</button>
-        <button type="button" class="chip-btn" data-shop-add="Chicken">Chicken</button>
-        <button type="button" class="chip-btn" data-shop-add="Veggies">Veggies</button>
-        <button type="button" class="chip-btn" data-shop-add="Water">Water</button>
-        <button type="button" class="chip-btn" data-shop-add="Yogurt">Yogurt</button>
-        <button type="button" class="chip-btn" data-shop-add="Bread">Bread</button>
+      <div>
+        <div class="shop-section-lbl">Quick Recipes & Bundles</div>
+        <div class="shop-recipe-row" id="shop-recipes">
+          <button type="button" class="shop-recipe-pill" data-recipe="breakfast">+ Protein Breakfast</button>
+          <button type="button" class="shop-recipe-pill" data-recipe="bowl">+ Chicken Bowl</button>
+          <button type="button" class="shop-recipe-pill" data-recipe="smoothie">+ Smoothie Run</button>
+          <button type="button" class="shop-recipe-pill" data-recipe="kids">+ Kids Snacks</button>
+          <button type="button" class="shop-recipe-pill" data-recipe="gym">+ Gym Essentials</button>
+        </div>
       </div>
+
+      <div>
+        <div class="shop-section-lbl">Quick Items</div>
+        <div class="chip-row" id="shop-suggestions">
+          <button type="button" class="chip-btn" data-shop-add="Milk">Milk</button>
+          <button type="button" class="chip-btn" data-shop-add="Bread">Bread</button>
+          <button type="button" class="chip-btn" data-shop-add="Eggs">Eggs</button>
+          <button type="button" class="chip-btn" data-shop-add="Coffee">Coffee</button>
+          <button type="button" class="chip-btn" data-shop-add="Fruit">Fruit</button>
+          <button type="button" class="chip-btn" data-shop-add="Veggies">Veggies</button>
+          <button type="button" class="chip-btn" data-shop-add="Water">Water</button>
+        </div>
+      </div>
+
+      <form class="shop-add-row" id="shop-add-form">
+        <input type="text" id="shop-item-input" class="input" maxlength="80" placeholder="Type an item & tap +..." autocomplete="off">
+        <button type="submit" class="shop-plus-btn" aria-label="Add item">+</button>
+      </form>
 
       <div id="shop-list-container" class="shop-list"></div>
 
@@ -1900,7 +1954,7 @@
         meeting:  { label: 'Meeting',           cls: 'cat-meeting',  short: 'Meeting',  color: '#94a3b8' },
         personal: { label: 'Personal / Family', cls: 'cat-personal', short: 'Personal', color: '#e1787c' },
         admin:    { label: 'Workout / Admin',   cls: 'cat-admin',    short: 'Admin',    color: '#818cf8' },
-        shopping: { label: 'Shopping List',     cls: 'cat-shopping', short: 'Shopping', color: '#f59e0b' }
+        shopping: { label: 'Shopping',          cls: 'cat-shopping', short: 'Shopping', color: '#f59e0b' }
       };
 
       const DOW_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -2579,7 +2633,7 @@
                 (b.notes ? '<div class="block-meta-line"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="16" y2="18"></line></svg><span>' + escapeHtml(b.notes) + '</span></div>' : '') +
                 ((client || b.location || b.notes) ? '</div>' : '') +
                 '<div class="block-quick-links">' +
-                  (isShop ? '<button type="button" class="btn btn-sm" data-action="open-shopping">Open Checklist</button>' : '') +
+                  (isShop ? '<button type="button" class="btn btn-sm" data-action="open-shopping">Open Shopping' + (state.shoppingItems.length ? ' (' + state.shoppingItems.filter((x) => x.checked).length + '/' + state.shoppingItems.length + ')' : '') + '</button>' : '') +
                   (b.location ? '<a class="btn btn-sm" href="' + escapeHtml(buildMapsUrl(b.location)) + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' : '') +
                   '<button type="button" class="btn btn-sm" data-action="add-cal" data-id="' + escapeHtml(b.id) + '" data-date="' + inst.date + '">Add to Calendar</button>' +
                 '</div>' +
@@ -3008,38 +3062,70 @@
         }
       }
 
-      /* SHOPPING LIST */
+      /* SHOPPING & QUICK RECIPES */
+      const SHOPPING_RECIPES = {
+        breakfast: ['Eggs', 'Greek Yogurt', 'Berries', 'Oats'],
+        bowl: ['Chicken Breast', 'Rice', 'Avocado', 'Broccoli'],
+        smoothie: ['Spinach', 'Banana', 'Protein Powder', 'Almond Milk'],
+        kids: ['Apples', 'String Cheese', 'Crackers', 'Grapes'],
+        gym: ['Water', 'Electrolytes', 'Protein Bars']
+      };
       function renderShoppingList() {
         const items = state.shoppingItems;
         const done = items.filter((x) => x.checked).length;
         const pct = items.length ? Math.round((done / items.length) * 100) : 0;
-        document.getElementById('shop-progress-text').textContent = done + ' / ' + items.length + ' checked';
+        document.getElementById('shop-progress-text').textContent = done + ' / ' + items.length + ' in basket';
         document.getElementById('shop-progress-bar').style.width = pct + '%';
 
         const wrap = document.getElementById('shop-list-container');
         if (!items.length) {
-          wrap.innerHTML = '<div class="field-hint" style="text-align:center; padding:18px 8px;">Tap a suggestion above or type an item to start your list.</div>';
+          wrap.innerHTML = '<div class="field-hint" style="text-align:center; padding:16px 8px;">Tap a recipe above or type an item and press + to build your list.</div>';
           return;
         }
         wrap.innerHTML = items.map((it) =>
           '<div class="shop-item' + (it.checked ? ' checked' : '') + '">' +
-            '<button type="button" class="check-btn' + (it.checked ? ' checked' : '') + '" data-shop-toggle="' + escapeHtml(it.id) + '" aria-label="Toggle item">' +
-              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+            '<button type="button" class="shop-checkbox' + (it.checked ? ' checked' : '') + '" data-shop-toggle="' + escapeHtml(it.id) + '" aria-label="Mark item in basket">' +
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
             '</button>' +
-            '<span class="shop-item-text">' + escapeHtml(it.text) + '</span>' +
-            '<button type="button" class="btn-icon danger" data-shop-del="' + escapeHtml(it.id) + '" aria-label="Delete item">' +
+            '<span class="shop-item-text" data-shop-toggle="' + escapeHtml(it.id) + '">' + escapeHtml(it.text) + '</span>' +
+            '<button type="button" class="btn-icon danger" data-shop-del="' + escapeHtml(it.id) + '" aria-label="Remove item">' +
               '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>' +
             '</button>' +
           '</div>'
-        ).join('');
+        ).join('') +
+        '<button type="button" class="shop-add-more-row" data-shop-focus="1"><span style="font-size:16px; line-height:1;">+</span><span>Add item</span></button>';
       }
-      function addShoppingItem(text) {
+      function addShoppingItem(text, silent) {
         const clean = String(text || '').trim();
-        if (!clean) return;
+        if (!clean) return false;
+        const exists = state.shoppingItems.some((x) => String(x.text || '').trim().toLowerCase() === clean.toLowerCase());
+        if (exists) {
+          if (!silent) showToast('Already on list');
+          return false;
+        }
         state.shoppingItems.push({ id: makeId('shp'), text: clean, checked: false });
-        saveState();
-        renderShoppingList();
-        renderToday();
+        if (!silent) {
+          saveState();
+          renderShoppingList();
+          renderToday();
+        }
+        return true;
+      }
+      function addShoppingRecipe(recipeKey) {
+        const list = SHOPPING_RECIPES[recipeKey];
+        if (!list) return;
+        let added = 0;
+        for (const item of list) {
+          if (addShoppingItem(item, true)) added++;
+        }
+        if (added > 0) {
+          saveState();
+          renderShoppingList();
+          renderToday();
+          showToast('Added ' + added + ' item' + (added === 1 ? '' : 's'));
+        } else {
+          showToast('All items already on list');
+        }
       }
       function openShoppingModal() {
         renderShoppingList();
@@ -3357,7 +3443,8 @@
       function buildJsonString() {
         return JSON.stringify({
           app: 'mimi-planner', exportedAt: new Date().toISOString(),
-          settings: state.settings, clients: state.clients, blocks: state.blocks, shoppingItems: state.shoppingItems
+          settings: state.settings, clients: state.clients, blocks: state.blocks,
+          shoppingItems: state.shoppingItems, dailyNotes: state.dailyNotes || {}, shifts: state.shifts || {}
         }, null, 2);
       }
       function exportJSON() {
@@ -3404,7 +3491,9 @@
               settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}),
               clients: Array.isArray(parsed.clients) ? parsed.clients : [],
               blocks: Array.isArray(parsed.blocks) ? parsed.blocks : [],
-              shoppingItems: Array.isArray(parsed.shoppingItems) ? parsed.shoppingItems : []
+              shoppingItems: Array.isArray(parsed.shoppingItems) ? parsed.shoppingItems : [],
+              dailyNotes: parsed.dailyNotes && typeof parsed.dailyNotes === 'object' ? parsed.dailyNotes : {},
+              shifts: parsed.shifts && typeof parsed.shifts === 'object' ? parsed.shifts : {}
             };
             saveState(); renderAll(); showToast('Backup imported');
           } catch (err) { showToast('Could not read JSON backup'); }
@@ -3545,13 +3634,20 @@
       document.getElementById('shop-add-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const inp = document.getElementById('shop-item-input');
-        addShoppingItem(inp.value); inp.value = '';
+        addShoppingItem(inp.value);
+        inp.value = '';
+        inp.focus();
+      });
+      document.getElementById('shop-recipes').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-recipe]'); if (!b) return;
+        addShoppingRecipe(b.dataset.recipe);
       });
       document.getElementById('shop-suggestions').addEventListener('click', (e) => {
         const b = e.target.closest('[data-shop-add]'); if (!b) return;
         addShoppingItem(b.dataset.shopAdd);
       });
       document.getElementById('shop-list-container').addEventListener('click', (e) => {
+        if (e.target.closest('[data-shop-focus]')) { document.getElementById('shop-item-input').focus(); return; }
         const tog = e.target.closest('[data-shop-toggle]');
         if (tog) {
           const it = state.shoppingItems.find((x) => x.id === tog.dataset.shopToggle);
@@ -3570,7 +3666,7 @@
       });
       document.getElementById('btn-shop-add-today').addEventListener('click', () => {
         closeModal('shopping-modal');
-        openAddBlockModal({ category: 'shopping', title: 'Shopping List', start: '17:00', duration: 60, date: selectedDate, reminder: '15' });
+        openAddBlockModal({ category: 'shopping', title: 'Shopping', start: '17:00', duration: 60, date: selectedDate, reminder: '15' });
       });
 
       // Calendar modal
