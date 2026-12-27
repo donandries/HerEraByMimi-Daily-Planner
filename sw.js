@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mimi-planner-v14';
+const CACHE_NAME = 'mimi-planner-v15';
 const APP_SHELL = [
   './',
   './index.html',
