@@ -2054,6 +2054,7 @@
             NFC
           </button>
         </div>
+        <div style="font-size:10.5px; color:var(--text-muted); text-align:center; line-height:1.35; opacity:0.85;">Android Chrome sends text details; tap Save .vcf to download the contact file.</div>
       </div>
       <div class="mycard-share-grid">
         <button type="button" class="btn btn-primary" id="btn-mc-share-vcf" aria-expanded="false" aria-controls="mc-share-picker">Share .vcf</button>
@@ -4770,8 +4771,6 @@
         } catch (err) {
           if (err && err.name === 'AbortError') return;
         }
-        downloadBlob(vcfBlob, 'Mimi_Andries.vcf');
-        showToast('.vcf saved — attach it in your text!');
         window.location.href = 'sms:?&body=' + encodeURIComponent(shareDetailsText);
       });
       document.getElementById('btn-mc-nfc').addEventListener('click', async () => {
