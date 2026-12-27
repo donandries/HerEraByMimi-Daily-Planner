@@ -1,7 +1,7 @@
 {
-  "name": "Her Era by Mimi Daily Planner",
+  "name": "Her Era By Mimi: Daily Planner",
   "short_name": "Her Era",
-  "description": "Daily planner, client scheduler, and studio toolkit for Mimi Andries DPT · Life Coach",
+  "description": "Daily planner, client scheduler, and studio toolkit for Mimi Andries - DPT Life Time",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
