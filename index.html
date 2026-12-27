@@ -615,6 +615,32 @@
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .segmented { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .segmented.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pkg-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+      background: rgba(56,168,156,0.14); color: var(--accent);
+      border: 1px solid rgba(56,168,156,0.28);
+      white-space: nowrap;
+    }
+    .pkg-pill.low {
+      background: rgba(244,114,104,0.16); color: #fb857e;
+      border-color: rgba(244,114,104,0.38);
+    }
+    html[data-theme="daylight"] .pkg-pill.low {
+      background: rgba(220,38,38,0.10); color: #b91c1c;
+      border-color: rgba(220,38,38,0.28);
+    }
+    .btn-renew {
+      background: rgba(244,114,104,0.16) !important;
+      color: #fb857e !important;
+      border-color: rgba(244,114,104,0.38) !important;
+    }
+    html[data-theme="daylight"] .btn-renew {
+      background: rgba(220,38,38,0.08) !important;
+      color: #b91c1c !important;
+      border-color: rgba(220,38,38,0.28) !important;
+    }
     .seg-btn {
       padding: 9px 8px; border-radius: var(--radius-xs); background: var(--bg);
       border: 1px solid var(--border); color: var(--text-secondary); font-size: var(--font-xs); font-weight: 600;
@@ -1306,7 +1332,8 @@
 
           <div class="field">
             <span class="field-label">Theme</span>
-            <div class="segmented" id="theme-controls">
+            <div class="segmented two" id="theme-controls">
+              <button type="button" class="seg-btn" data-theme-val="auto">Auto</button>
               <button type="button" class="seg-btn" data-theme-val="midnight">Midnight</button>
               <button type="button" class="seg-btn" data-theme-val="oled">OLED Black</button>
               <button type="button" class="seg-btn" data-theme-val="daylight">Daylight</button>
@@ -1646,7 +1673,16 @@
         <textarea id="block-notes" class="textarea" maxlength="400" placeholder="Session focus, agenda, or reminders..."></textarea>
       </div>
 
-      <div class="field">
+      <div class="field" id="repeat-quick-field">
+        <label for="block-repeat-weeks">Repeat</label>
+        <select id="block-repeat-weeks" class="select">
+          <option value="0">Does not repeat</option>
+          <option value="4">Weekly · 4 weeks</option>
+          <option value="8">Weekly · 8 weeks</option>
+          <option value="12">Weekly · 12 weeks</option>
+        </select>
+      </div>
+      <div class="field" id="repeat-legacy-field" style="display:none;">
         <span class="field-label">Repeat</span>
         <div class="segmented two" id="repeat-mode-controls">
           <button type="button" class="seg-btn active" data-repeat="none">One-time</button>
@@ -1734,7 +1770,17 @@
       </div>
 
       <div class="card" style="padding:12px; background:var(--bg); display:flex; flex-direction:column; gap:10px;">
-        <div class="settings-heading">Package / Sign-Up Commission (optional)</div>
+        <div class="settings-heading">Package &amp; Sessions (optional)</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="client-pkg-sessions">Sessions in Package</label>
+            <input type="number" id="client-pkg-sessions" class="input tabular" min="0" step="1" placeholder="e.g., 10">
+          </div>
+          <div class="field">
+            <label for="client-sessions-used">Sessions Used</label>
+            <input type="number" id="client-sessions-used" class="input tabular" min="0" step="1" placeholder="0">
+          </div>
+        </div>
         <div class="grid-2">
           <div class="field">
             <label for="client-pkg-price">Package Price ($)</label>
@@ -2231,10 +2277,32 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
       }
 
+      const colorSchemeMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      function resolveEffectiveTheme(pref) {
+        if (pref === 'auto') {
+          return (colorSchemeMQ && !colorSchemeMQ.matches) ? 'daylight' : 'midnight';
+        }
+        return pref || 'midnight';
+      }
+      if (colorSchemeMQ) {
+        const onSchemeChange = () => { if (state.settings.theme === 'auto') applyAppearance(); };
+        if (colorSchemeMQ.addEventListener) colorSchemeMQ.addEventListener('change', onSchemeChange);
+        else if (colorSchemeMQ.addListener) colorSchemeMQ.addListener(onSchemeChange);
+      }
+      function getClientPackageInfo(c) {
+        if (!c) return null;
+        const total = Math.max(0, Math.floor(Number(c.packageSessions) || 0));
+        if (!total) return null;
+        const used = Math.max(0, Math.floor(Number(c.sessionsUsed) || 0));
+        const left = Math.max(0, total - used);
+        return { total, used, left, isLow: left <= 2 };
+      }
+
       function applyAppearance() {
         const s = state.settings;
         const root = document.documentElement;
-        root.setAttribute('data-theme', s.theme || 'midnight');
+        const effTheme = resolveEffectiveTheme(s.theme);
+        root.setAttribute('data-theme', effTheme);
         root.setAttribute('data-accent', s.accent || 'sage');
         root.setAttribute('data-font', s.fontStyle || 'modern');
         root.setAttribute('data-text', s.textSize || 'normal');
@@ -2243,7 +2311,7 @@
         const metaTheme = document.getElementById('meta-theme-color');
         if (metaTheme) {
           const map = { daylight: '#f4f6f9', midnight: '#0c1322', oled: '#000000' };
-          metaTheme.setAttribute('content', map[s.theme] || '#0c1322');
+          metaTheme.setAttribute('content', map[effTheme] || '#0c1322');
         }
 
         const tName = (s.trainerName || '').trim() || 'Her Era By Mimi: Daily Planner';
@@ -2696,6 +2764,7 @@
                   '<span class="block-time tabular">' + formatTime(b.start) + ' – ' + formatTime(b.end) + '</span>' +
                   '<span class="block-duration tabular">' + formatDuration(inst.duration) + '</span>' +
                   '<span class="cat-pill ' + cat.cls + '">' + escapeHtml(cat.label) + '</span>' +
+                  (() => { const pi = (b.category === 'client' && client) ? getClientPackageInfo(client) : null; return pi ? '<span class="pkg-pill tabular' + (pi.isLow ? ' low' : '') + '">' + pi.left + '/' + pi.total + ' left</span>' : ''; })() +
                   (isShop ? '<span class="badge-pay tabular">' + shopDone + '/' + shopTotal + ' items</span>' : '') +
                   (Number(b.commission) > 0 ? '<span class="badge-pay tabular">+' + formatMoney(b.commission, 2) + '</span>' : '') +
                   (inst.hasConflict ? '<span class="badge-conflict">Overlap</span>' : '') +
@@ -2876,6 +2945,7 @@
           const st = computeClientStats(c.id);
           const cleanTel = sanitizePhone(c.phone);
           const comm = computeClientCommission(c);
+          const pkg = getClientPackageInfo(c);
           return (
             '<article class="card client-card">' +
               '<div class="client-head">' +
@@ -2885,7 +2955,10 @@
                     '<div class="client-name">' + escapeHtml(c.name) + '</div>' +
                     '<div class="client-goal">' + escapeHtml(c.goal || 'No goals added') + '</div>' +
                     (c.phone ? '<div class="field-hint tabular" style="margin-top:2px;">' + escapeHtml(formatUSPhone(c.phone)) + '</div>' : '') +
-                    (comm > 0 ? '<div class="badge-pay tabular" style="margin-top:4px;">Comm. ' + formatMoney(comm, 2) + (c.signupDate ? ' · ' + formatShortDate(c.signupDate) : '') + '</div>' : '') +
+                    ((pkg || comm > 0) ? '<div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:5px;">' +
+                      (pkg ? '<span class="pkg-pill tabular' + (pkg.isLow ? ' low' : '') + '">' + pkg.left + ' / ' + pkg.total + ' left</span>' : '') +
+                      (comm > 0 ? '<span class="badge-pay tabular">Comm. ' + formatMoney(comm, 2) + (c.signupDate ? ' · ' + formatShortDate(c.signupDate) : '') + '</span>' : '') +
+                    '</div>' : '') +
                   '</div>' +
                 '</div>' +
                 '<div style="display:flex; gap:2px; flex-shrink:0;">' +
@@ -2903,6 +2976,7 @@
                   (cleanTel ? '<a class="btn btn-sm" href="tel:' + escapeHtml(cleanTel) + '">Call</a>' : '') +
                   (cleanTel ? '<a class="btn btn-sm" href="sms:' + escapeHtml(cleanTel) + '">Text</a>' : '') +
                 '</div>' +
+                (pkg && pkg.isLow ? '<button type="button" class="btn btn-sm btn-renew" data-action="renew-client" data-id="' + escapeHtml(c.id) + '">Renew</button>' : '') +
                 '<button type="button" class="btn btn-sm" data-action="save-vcard" data-id="' + escapeHtml(c.id) + '">Save Contact</button>' +
                 '<button type="button" class="btn btn-primary btn-sm" data-action="book-client" data-id="' + escapeHtml(c.id) + '">Book</button>' +
               '</div>' +
@@ -3390,6 +3464,9 @@
         modalRepeatMode = 'none';
         modalRepeatDays = [parseISO(dateVal).getDay()];
         document.getElementById('block-repeat-end').value = '';
+        document.getElementById('block-repeat-weeks').value = '0';
+        document.getElementById('repeat-quick-field').style.display = 'flex';
+        document.getElementById('repeat-legacy-field').style.display = 'none';
         syncCategoryUI();
         syncRepeatUI();
         openModal('block-modal');
@@ -3415,6 +3492,8 @@
         modalRepeatMode = rec.mode === 'weekly' ? 'weekly' : 'none';
         modalRepeatDays = Array.isArray(rec.days) && rec.days.length ? rec.days.slice() : [parseISO(b.date).getDay()];
         document.getElementById('block-repeat-end').value = rec.endDate || '';
+        document.getElementById('repeat-quick-field').style.display = 'none';
+        document.getElementById('repeat-legacy-field').style.display = modalRepeatMode === 'weekly' ? 'flex' : 'none';
         syncCategoryUI();
         syncRepeatUI();
         openModal('block-modal');
@@ -3433,6 +3512,8 @@
         document.getElementById('client-phone').value = '';
         document.getElementById('client-email').value = '';
         document.getElementById('client-goal').value = '';
+        document.getElementById('client-pkg-sessions').value = '';
+        document.getElementById('client-sessions-used').value = '0';
         document.getElementById('client-pkg-price').value = '';
         document.getElementById('client-comm-pct').value = state.settings.defaultCommissionPct ? String(state.settings.defaultCommissionPct) : '';
         document.getElementById('client-signup-date').value = todayISO();
@@ -3448,6 +3529,8 @@
         document.getElementById('client-phone').value = formatUSPhone(c.phone || '');
         document.getElementById('client-email').value = c.email || '';
         document.getElementById('client-goal').value = c.goal || '';
+        document.getElementById('client-pkg-sessions').value = c.packageSessions ? String(c.packageSessions) : '';
+        document.getElementById('client-sessions-used').value = String(Math.max(0, Math.floor(Number(c.sessionsUsed) || 0)));
         document.getElementById('client-pkg-price').value = c.packagePrice ? String(c.packagePrice) : '';
         document.getElementById('client-comm-pct').value = c.commissionPct ? String(c.commissionPct) : '';
         document.getElementById('client-signup-date').value = c.signupDate || '';
@@ -3582,12 +3665,28 @@
           if (saved) Object.assign(saved, { date, start, end, category: modalCategory, clientId, title, location, reminder, commission, notes, repeat: repeatObj });
           showToast('Event updated');
         } else {
-          saved = {
-            id: makeId('blk'), date, start, end, category: modalCategory, clientId, title, location, reminder, commission, notes,
-            completed: false, completedDates: [], excludedDates: [], repeat: repeatObj
-          };
-          state.blocks.push(saved);
-          showToast('Event added');
+          const repeatWeeks = Math.max(0, parseInt(document.getElementById('block-repeat-weeks').value, 10) || 0);
+          if (repeatWeeks > 1) {
+            const grpId = makeId('grp');
+            for (let w = 0; w < repeatWeeks; w++) {
+              const instDate = addDays(date, w * 7);
+              const inst = {
+                id: makeId('blk'), date: instDate, start, end, category: modalCategory, clientId, title, location, reminder, commission, notes,
+                completed: false, completedDates: [], excludedDates: [], seriesGroupId: grpId,
+                repeat: { mode: 'none', days: [], endDate: '' }
+              };
+              state.blocks.push(inst);
+              if (w === 0) saved = inst;
+            }
+            showToast('Added ' + repeatWeeks + ' weekly sessions');
+          } else {
+            saved = {
+              id: makeId('blk'), date, start, end, category: modalCategory, clientId, title, location, reminder, commission, notes,
+              completed: false, completedDates: [], excludedDates: [], repeat: repeatObj
+            };
+            state.blocks.push(saved);
+            showToast('Event added');
+          }
         }
         selectedDate = date;
         saveState();
@@ -3603,10 +3702,12 @@
         selectedDate = todayISO(); weekViewAnchor = selectedDate; switchTab('today'); renderToday();
       });
       document.getElementById('btn-quick-theme').addEventListener('click', () => {
-        const order = ['midnight', 'oled', 'daylight'];
+        const order = ['auto', 'midnight', 'oled', 'daylight'];
         state.settings.theme = order[(order.indexOf(state.settings.theme) + 1) % order.length];
         saveState(); applyAppearance();
-        showToast('Theme: ' + state.settings.theme.charAt(0).toUpperCase() + state.settings.theme.slice(1));
+        const t = state.settings.theme;
+        const lbl = t === 'auto' ? 'Auto (' + (resolveEffectiveTheme('auto') === 'daylight' ? 'Daylight' : 'Midnight') + ')' : (t === 'oled' ? 'OLED Black' : t.charAt(0).toUpperCase() + t.slice(1));
+        showToast('Theme: ' + lbl);
       });
       document.getElementById('btn-prev-week').addEventListener('click', () => { selectedDate = addDays(selectedDate, -7); renderToday(); });
       document.getElementById('btn-next-week').addEventListener('click', () => { selectedDate = addDays(selectedDate, 7); renderToday(); });
@@ -3773,6 +3874,13 @@
             b.completed = !b.completed;
             markedDone = b.completed;
           }
+          if (b.category === 'client' && b.clientId) {
+            const cli = getClientById(b.clientId);
+            if (cli && Math.max(0, Math.floor(Number(cli.packageSessions) || 0)) > 0) {
+              const cur = Math.max(0, Math.floor(Number(cli.sessionsUsed) || 0));
+              cli.sessionsUsed = markedDone ? cur + 1 : Math.max(0, cur - 1);
+            }
+          }
           if (markedDone && isWithinOnTimeWindow(b, date)) {
             if (!Array.isArray(b.onTimeDates)) b.onTimeDates = [];
             if (!b.onTimeDates.includes(date)) b.onTimeDates.push(date);
@@ -3780,6 +3888,7 @@
           saveState();
           checkAchievements(true);
           renderToday();
+          renderClients();
         } else if (action === 'edit-block') openEditBlockModal(id);
         else if (action === 'delete-block') {
           const b = state.blocks.find((x) => x.id === id); if (!b) return;
@@ -3901,6 +4010,14 @@
         if (action === 'open-add-client') openAddClientModal();
         else if (action === 'edit-client') openEditClientModal(id);
         else if (action === 'book-client') openAddBlockModal({ category: 'client', clientId: id, date: selectedDate });
+        else if (action === 'renew-client') {
+          const c = getClientById(id); if (!c) return;
+          const total = Math.max(0, Math.floor(Number(c.packageSessions) || 0));
+          showConfirm('Renew package?', 'Reset "' + c.name + '" back to ' + total + ' sessions remaining?', [
+            { label: 'Cancel' },
+            { label: 'Renew Package', cls: 'btn-primary', onClick: () => { c.sessionsUsed = 0; saveState(); renderAll(); showToast('Package renewed (' + total + ' left)'); } }
+          ]);
+        }
         else if (action === 'delete-client') {
           const c = getClientById(id); if (!c) return;
           showConfirm('Delete client?', 'Remove "' + c.name + '" from your directory? Existing schedule blocks remain on your calendar.', [
@@ -4020,16 +4137,18 @@
         const phone = formatUSPhone(document.getElementById('client-phone').value);
         const email = document.getElementById('client-email').value.trim();
         const goal = document.getElementById('client-goal').value.trim();
+        const packageSessions = Math.max(0, Math.floor(Number(document.getElementById('client-pkg-sessions').value) || 0));
+        const sessionsUsed = Math.max(0, Math.floor(Number(document.getElementById('client-sessions-used').value) || 0));
         const packagePrice = Math.max(0, Number(document.getElementById('client-pkg-price').value) || 0);
         const commissionPct = Math.max(0, Math.min(100, Number(document.getElementById('client-comm-pct').value) || 0));
         const signupDate = document.getElementById('client-signup-date').value || '';
         if (!name) return;
         if (id) {
           const c = getClientById(id);
-          if (c) Object.assign(c, { name, phone, email, goal, packagePrice, commissionPct, signupDate });
+          if (c) Object.assign(c, { name, phone, email, goal, packageSessions, sessionsUsed, packagePrice, commissionPct, signupDate });
           showToast('Client updated');
         } else {
-          state.clients.push({ id: makeId('cli'), name, phone, email, goal, packagePrice, commissionPct, signupDate });
+          state.clients.push({ id: makeId('cli'), name, phone, email, goal, packageSessions, sessionsUsed, packagePrice, commissionPct, signupDate });
           showToast('Client added');
         }
         saveState(); closeModal('client-modal'); renderAll();
