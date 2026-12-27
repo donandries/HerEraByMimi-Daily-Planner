@@ -861,6 +861,15 @@
       border-color: rgba(255, 255, 255, 0.2);
     }
     .mycard-ig:active, .mycard-web:active { transform: scale(0.97); }
+    .mycard-share-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    .mycard-share-grid .btn { width: 100%; font-size: 13px; padding: 10px 12px; }
+    .mycard-nfc-status {
+      font-size: 11.5px; color: var(--accent); text-align: center;
+      min-height: 0; margin: 0; display: none;
+    }
+    .mycard-nfc-status.show { display: block; margin-top: 2px; }
     .qr-toggle {
       display: inline-flex; gap: 4px; margin-top: 10px; padding: 3px;
       border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.08);
@@ -1369,7 +1378,7 @@
           <div class="grid-2">
             <div class="field">
               <label for="set-my-phone">My Phone (private, optional)</label>
-              <input type="tel" id="set-my-phone" class="input tabular" maxlength="30" placeholder="Saved only on phone">
+              <input type="tel" id="set-my-phone" class="input tabular" maxlength="30" placeholder="(402) 555-1234">
             </div>
             <div class="field">
               <label for="set-my-email">My Email (private, optional)</label>
@@ -1711,7 +1720,7 @@
       <div class="grid-2">
         <div class="field">
           <label for="client-phone">Phone (optional)</label>
-          <input type="tel" id="client-phone" class="input tabular" maxlength="30" placeholder="Quick call / text">
+          <input type="tel" id="client-phone" class="input tabular" maxlength="30" placeholder="(402) 555-1234">
         </div>
         <div class="field">
           <label for="client-email">Email (optional)</label>
@@ -1953,10 +1962,13 @@
         </div>
       </div>
 
-      <div class="backup-grid">
-        <button type="button" class="btn btn-primary" id="btn-mc-save-vcf">Save Contact (.vcf)</button>
-        <button type="button" class="btn" id="btn-mc-share">Share / Copy Info</button>
+      <div class="mycard-share-grid">
+        <button type="button" class="btn btn-primary" id="btn-mc-share-vcf">Share vCard</button>
+        <button type="button" class="btn" id="btn-mc-save-vcf">Save .vcf</button>
+        <a class="btn btn-link" id="btn-mc-sms" href="sms:?&body=">Text (SMS)</a>
+        <button type="button" class="btn" id="btn-mc-nfc">NFC Share</button>
       </div>
+      <div class="mycard-nfc-status" id="mc-nfc-status" role="status" aria-live="polite"></div>
     </div>
   </div>
 
@@ -2094,6 +2106,19 @@
         if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
         return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
       }
+      function formatUSPhone(value) {
+        const raw = String(value || '').trim();
+        if (!raw) return '';
+        const digits = raw.replace(/\D/g, '');
+        if (raw.startsWith('+') && digits.length > 11) return raw;
+        let d = digits;
+        if (d.length === 11 && d.startsWith('1')) d = d.slice(1);
+        d = d.slice(0, 10);
+        if (d.length === 0) return '';
+        if (d.length <= 3) return '(' + d;
+        if (d.length <= 6) return '(' + d.slice(0, 3) + ') ' + d.slice(3);
+        return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+      }
       function sanitizePhone(phone) {
         return String(phone || '').replace(/[^\d+]/g, '');
       }
@@ -2143,6 +2168,7 @@
           if (!Array.isArray(mergedSettings.paidCategories)) {
             mergedSettings.paidCategories = ['client', 'meeting', 'admin'];
           }
+          if (mergedSettings.myPhone) mergedSettings.myPhone = formatUSPhone(mergedSettings.myPhone);
           if (!mergedSettings.website || !String(mergedSettings.website).trim()) {
             mergedSettings.website = 'https://hererabymimi.com/';
           }
@@ -2858,6 +2884,7 @@
                   '<div style="min-width:0;">' +
                     '<div class="client-name">' + escapeHtml(c.name) + '</div>' +
                     '<div class="client-goal">' + escapeHtml(c.goal || 'No goals added') + '</div>' +
+                    (c.phone ? '<div class="field-hint tabular" style="margin-top:2px;">' + escapeHtml(formatUSPhone(c.phone)) + '</div>' : '') +
                     (comm > 0 ? '<div class="badge-pay tabular" style="margin-top:4px;">Comm. ' + formatMoney(comm, 2) + (c.signupDate ? ' · ' + formatShortDate(c.signupDate) : '') + '</div>' : '') +
                   '</div>' +
                 '</div>' +
@@ -3262,7 +3289,7 @@
         document.getElementById('set-studio-subtitle').value = s.studioSubtitle || '';
         document.getElementById('set-studio-address').value = s.studioAddress || '';
         document.getElementById('set-credentials').value = s.credentials || '';
-        document.getElementById('set-my-phone').value = s.myPhone || '';
+        document.getElementById('set-my-phone').value = formatUSPhone(s.myPhone || '');
         document.getElementById('set-my-email').value = s.myEmail || '';
         document.getElementById('set-instagram').value = s.instagram || '@hererabymimi';
         document.getElementById('set-website').value = s.website || 'https://hererabymimi.com/';
@@ -3418,7 +3445,7 @@
         document.getElementById('client-modal-title').textContent = 'Edit Client';
         document.getElementById('client-id').value = c.id;
         document.getElementById('client-name').value = c.name || '';
-        document.getElementById('client-phone').value = c.phone || '';
+        document.getElementById('client-phone').value = formatUSPhone(c.phone || '');
         document.getElementById('client-email').value = c.email || '';
         document.getElementById('client-goal').value = c.goal || '';
         document.getElementById('client-pkg-price').value = c.packagePrice ? String(c.packagePrice) : '';
@@ -3990,7 +4017,7 @@
         e.preventDefault();
         const id = document.getElementById('client-id').value;
         const name = document.getElementById('client-name').value.trim();
-        const phone = document.getElementById('client-phone').value.trim();
+        const phone = formatUSPhone(document.getElementById('client-phone').value);
         const email = document.getElementById('client-email').value.trim();
         const goal = document.getElementById('client-goal').value.trim();
         const packagePrice = Math.max(0, Number(document.getElementById('client-pkg-price').value) || 0);
@@ -4118,7 +4145,7 @@
         const lines = ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + String(obj.name || 'Contact').replace(/\r?\n/g, ' ')];
         if (obj.org) lines.push('ORG:' + String(obj.org).replace(/\r?\n/g, ' '));
         if (obj.title) lines.push('TITLE:' + String(obj.title).replace(/\r?\n/g, ' '));
-        if (obj.phone) lines.push('TEL;TYPE=CELL:' + String(obj.phone).trim());
+        if (obj.phone) lines.push('TEL;TYPE=CELL:' + formatUSPhone(obj.phone));
         if (obj.email) lines.push('EMAIL:' + String(obj.email).trim());
         if (obj.url) lines.push('URL:' + String(obj.url).trim());
         if (obj.note) lines.push('NOTE:' + String(obj.note).replace(/\r?\n/g, '\\n'));
@@ -4453,18 +4480,36 @@
         document.getElementById('mc-name').textContent = (s.trainerName || 'Her Era By Mimi: Daily Planner').trim();
         document.getElementById('mc-studio').textContent = (s.studioSubtitle || 'Mimi Andries - DPT Life Time').trim();
         document.getElementById('mc-cred').textContent = (s.credentials || 'NASM-CPT · Nutrition Coach').trim();
-        document.getElementById('mc-contact-line').textContent = [s.myPhone, s.myEmail].filter(Boolean).join(' · ');
+        const fmtPhone = formatUSPhone(s.myPhone || '');
+        document.getElementById('mc-contact-line').textContent = [fmtPhone, s.myEmail].filter(Boolean).join(' · ');
         const igLink = document.getElementById('mc-ig-link');
         igLink.textContent = '@' + handle;
         igLink.href = igUrl;
         const webLink = document.getElementById('mc-web-link');
         webLink.textContent = formatWebsiteDisplay(webUrl);
         webLink.href = webUrl;
+
+        const smsMsg = (s.trainerName || 'Her Era By Mimi: Daily Planner') +
+          (fmtPhone ? ' · ' + fmtPhone : '') +
+          ' | @' + handle + ' | ' + webUrl;
+        document.getElementById('btn-mc-sms').href = 'sms:?&body=' + encodeURIComponent(smsMsg);
+        const nfcSt = document.getElementById('mc-nfc-status');
+        nfcSt.textContent = '';
+        nfcSt.classList.remove('show');
         updateMyCardQR();
         openModal('mycard-modal');
       }
 
       /* NEW EVENT WIRING */
+      ['set-my-phone', 'client-phone'].forEach((pid) => {
+        const el = document.getElementById(pid);
+        const fmt = () => {
+          const formatted = formatUSPhone(el.value);
+          if (el.value !== formatted) el.value = formatted;
+        };
+        el.addEventListener('input', fmt);
+        el.addEventListener('blur', fmt);
+      });
       document.getElementById('btn-open-mycard').addEventListener('click', openMyCardModal);
       document.getElementById('mc-qr-toggle').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-qr-mode]');
@@ -4472,39 +4517,63 @@
         myCardQrMode = btn.dataset.qrMode === 'instagram' ? 'instagram' : 'website';
         updateMyCardQR();
       });
-      document.getElementById('btn-mc-save-vcf').addEventListener('click', () => {
+      function getMyVCardPayload() {
         const s = state.settings;
         const handle = normalizeIgHandle(s.instagram);
         const webUrl = normalizeWebsiteUrl(s.website);
-        downloadVCard({
+        return {
           name: (s.trainerName || 'Her Era By Mimi: Daily Planner').trim(),
           org: (s.studioSubtitle || 'Mimi Andries - DPT Life Time').trim(),
           title: (s.credentials || 'NASM-CPT · Nutrition Coach').trim(),
-          phone: s.myPhone || '',
+          phone: formatUSPhone(s.myPhone || ''),
           email: s.myEmail || '',
           url: webUrl,
           note: 'Instagram: @' + handle + ' | Website: ' + webUrl,
           photoB64: VCARD_PHOTO_B64
-        }, 'trainer-contact.vcf');
+        };
+      }
+      document.getElementById('btn-mc-save-vcf').addEventListener('click', () => {
+        downloadVCard(getMyVCardPayload(), 'Mimi_Andries.vcf');
       });
-      document.getElementById('btn-mc-share').addEventListener('click', async () => {
-        const s = state.settings;
-        const handle = normalizeIgHandle(s.instagram);
-        const webUrl = normalizeWebsiteUrl(s.website);
-        const text = (s.trainerName || 'Her Era By Mimi: Daily Planner') + ' — ' + (s.studioSubtitle || 'Mimi Andries - DPT Life Time') +
-          '\nWebsite: ' + webUrl +
-          '\nInstagram: https://instagram.com/' + handle +
-          (s.myPhone ? '\nPhone: ' + s.myPhone : '') +
-          (s.myEmail ? '\nEmail: ' + s.myEmail : '');
+      document.getElementById('btn-mc-share-vcf').addEventListener('click', async () => {
+        const vcfStr = buildVCard(getMyVCardPayload());
+        const vcfBlob = new Blob([vcfStr], { type: 'text/vcard;charset=utf-8' });
         try {
-          if (navigator.share) { await navigator.share({ title: s.trainerName || 'Her Era By Mimi: Daily Planner', text }); return; }
-        } catch (err) { if (err && err.name === 'AbortError') return; }
-        try {
-          await navigator.clipboard.writeText(text); showToast('Contact info copied');
+          const file = new File([vcfBlob], 'Mimi_Andries.vcf', { type: 'text/vcard' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: (state.settings.trainerName || 'Mimi Andries').trim()
+            });
+            return;
+          }
         } catch (err) {
-          const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); showToast('Contact info copied'); } catch (e) {}
-          document.body.removeChild(ta);
+          if (err && err.name === 'AbortError') return;
+        }
+        downloadBlob(vcfBlob, 'Mimi_Andries.vcf');
+        showToast('vCard (.vcf) downloaded — attach to AirDrop, SMS, or Email');
+      });
+      document.getElementById('btn-mc-nfc').addEventListener('click', async () => {
+        const nfcSt = document.getElementById('mc-nfc-status');
+        if (!('NDEFReader' in window)) {
+          nfcSt.textContent = 'NFC writing needs Android Chrome (HTTPS). Use Share vCard (AirDrop/Quick Share) or the QR code above.';
+          nfcSt.classList.add('show');
+          showToast('Use Share vCard or QR Code on this device');
+          return;
+        }
+        const webUrl = normalizeWebsiteUrl(state.settings.website);
+        nfcSt.textContent = 'Hold phone near an NFC tag or card...';
+        nfcSt.classList.add('show');
+        try {
+          const ndef = new NDEFReader();
+          await ndef.write({
+            records: [{ recordType: 'url', data: webUrl }]
+          });
+          nfcSt.textContent = 'Saved to NFC tag!';
+          showToast('Saved to NFC tag!');
+        } catch (err) {
+          nfcSt.textContent = 'NFC canceled or unavailable — try again or use Share vCard.';
+          showToast('NFC write canceled');
         }
       });
 
@@ -4661,7 +4730,7 @@
       ['set-credentials', 'set-my-phone', 'set-my-email', 'set-instagram', 'set-website', 'set-daily-goal'].forEach((id) => {
         document.getElementById(id).addEventListener('change', () => {
           state.settings.credentials = document.getElementById('set-credentials').value.trim();
-          state.settings.myPhone = document.getElementById('set-my-phone').value.trim();
+          state.settings.myPhone = formatUSPhone(document.getElementById('set-my-phone').value);
           state.settings.myEmail = document.getElementById('set-my-email').value.trim();
           state.settings.instagram = document.getElementById('set-instagram').value.trim() || '@hererabymimi';
           state.settings.website = document.getElementById('set-website').value.trim() || 'https://hererabymimi.com/';
