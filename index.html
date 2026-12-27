@@ -221,7 +221,7 @@
     .app-shell {
       max-width: 720px; margin: 0 auto; min-height: 100vh;
       display: flex; flex-direction: column;
-      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 96px);
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 108px);
     }
 
     .app-header {
@@ -374,6 +374,54 @@
       font-family: inherit; font-size: var(--font-xs); outline: none;
     }
     .perf-note-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .perf-metrics-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding-top: 6px; border-top: 1px solid var(--border);
+      font-size: var(--font-xs); color: var(--text-secondary);
+    }
+    .perf-chip { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+    .perf-chip strong { color: var(--text); font-weight: 700; }
+    .perf-chip.pay-chip { cursor: pointer; }
+    .shift-strip {
+      padding: 9px 12px; margin-bottom: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .shift-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap;
+    }
+    .shift-btns { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+    .shift-tap-btn {
+      flex: 1; min-width: 0; height: 34px; padding: 0 9px; border-radius: var(--radius-full);
+      border: 1px solid var(--border); background: var(--surface-muted); color: var(--text);
+      font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .shift-tap-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .shift-hrs-pill {
+      font-size: 11.5px; font-weight: 700; color: var(--text-secondary);
+      padding: 0 8px; height: 34px; border-radius: var(--radius-full);
+      background: var(--bg); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; flex-shrink: 0;
+    }
+    .shift-hrs-pill.has-shift { color: var(--accent); border-color: var(--accent-border); }
+    .shift-edit-btn {
+      width: 32px; height: 32px; border-radius: var(--radius-full); flex-shrink: 0;
+      background: transparent; border: 1px solid var(--border); color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; padding: 0;
+    }
+    .shift-drawer {
+      display: none; padding-top: 8px; border-top: 1px solid var(--border);
+      flex-direction: column; gap: 8px;
+    }
+    .shift-drawer.open { display: flex; }
+    .shift-drawer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .shift-drawer-grid .input { padding: 7px 8px; font-size: 12px; }
+    .shift-drawer-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--text-muted); }
+    .shift-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-full);
+      background: var(--accent-soft); color: var(--accent); margin-left: 6px;
+    }
 
     .day-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 10px; flex-wrap: wrap; }
     .day-heading-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
@@ -438,9 +486,10 @@
     }
     .fab-btn {
       pointer-events: auto; display: inline-flex; align-items: center; gap: 7px;
-      padding: 12px 18px; border-radius: var(--radius-full);
-      background: var(--accent); color: var(--accent-fg); border: none;
-      font-size: var(--font-sm); font-weight: 700; box-shadow: var(--shadow-md);
+      padding: 13px 19px; border-radius: var(--radius-full);
+      background: var(--accent); color: var(--accent-fg); border: 1px solid rgba(255,255,255,0.16);
+      font-size: var(--font-sm); font-weight: 700;
+      box-shadow: 0 10px 26px -4px rgba(0, 0, 0, 0.5), 0 0 0 3px var(--accent-soft);
     }
     .fab-btn:hover { background: var(--accent-hover); }
     .fab-btn.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
@@ -843,10 +892,10 @@
           <div class="week-strip" id="week-strip"></div>
         </div>
 
-        <div class="card goal-card">
+        <div class="card goal-card" id="today-perf-card">
           <div class="goal-head">
-            <span class="goal-title">Daily Goal Progress</span>
-            <span class="goal-status tabular" id="daily-goal-text">0 / 4 sessions</span>
+            <span class="goal-title">Daily Progress</span>
+            <span class="perf-pill" id="perf-verdict-pill">Ready</span>
           </div>
           <div class="tick-bar-track">
             <div class="tick-bar-fill" id="daily-goal-fill" style="width:0%;"></div>
@@ -855,12 +904,56 @@
             <span class="tick-mark t75"></span>
           </div>
           <div class="goal-sub tabular">
-            <span id="daily-goal-left">4 sessions left to daily pace</span>
+            <span id="daily-goal-text">0 / 4 sessions</span>
+            <span id="daily-goal-left" style="display:none;"></span>
             <span id="daily-goal-pct">0%</span>
           </div>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <div class="encourage-msg" id="daily-encourage-msg">Ready for a strong day.</div>
+            <div class="encourage-msg" id="perf-verdict-text">Ready when you are.</div>
             <span class="badge-streak tabular" id="today-streak-badge" style="display:none;">0-day streak</span>
+          </div>
+          <div id="daily-encourage-msg" style="display:none;"></div>
+          <div class="perf-metrics-row tabular">
+            <span class="perf-chip">Done <strong id="perf-done-val">0/0</strong></span>
+            <span class="perf-chip">On Time <strong id="perf-ontime-val">0</strong></span>
+            <span class="perf-chip pay-chip" id="perf-pay-tile" title="Tap to set hourly rate in Settings">Est. Pay <strong id="perf-pay-val">—</strong> <span id="perf-pay-sub" style="color:var(--text-muted); font-size:10.5px;"></span></span>
+          </div>
+          <div class="perf-note-row">
+            <input type="text" id="today-daily-note" class="perf-note-input" maxlength="240" placeholder="Quick note or follow-up for today...">
+            <button type="button" class="btn btn-sm" id="btn-save-daily-note" style="flex-shrink:0;">Save</button>
+          </div>
+        </div>
+
+        <div class="card shift-strip" id="today-shift-card">
+          <div class="shift-row">
+            <div class="shift-btns tabular">
+              <button type="button" class="shift-tap-btn" id="btn-shift-in">Check In</button>
+              <button type="button" class="shift-tap-btn" id="btn-shift-out">Check Out</button>
+            </div>
+            <span class="shift-hrs-pill tabular" id="shift-hrs-pill">—</span>
+            <button type="button" class="shift-edit-btn" id="btn-shift-toggle" aria-label="Edit shift times" title="Edit shift times & break">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+            </button>
+          </div>
+          <div class="shift-drawer" id="shift-drawer">
+            <div class="shift-drawer-grid">
+              <div class="field" style="gap:3px;">
+                <label for="shift-in-input" style="font-size:10.5px; color:var(--text-muted);">Check In</label>
+                <input type="time" id="shift-in-input" class="input tabular">
+              </div>
+              <div class="field" style="gap:3px;">
+                <label for="shift-out-input" style="font-size:10.5px; color:var(--text-muted);">Check Out</label>
+                <input type="time" id="shift-out-input" class="input tabular">
+              </div>
+              <div class="field" style="gap:3px;">
+                <label for="shift-break-input" style="font-size:10.5px; color:var(--text-muted);">Break (min)</label>
+                <input type="number" id="shift-break-input" class="input tabular" min="0" max="300" step="5" placeholder="0">
+              </div>
+            </div>
+            <div class="shift-drawer-foot tabular">
+              <span id="shift-pay-note">Tap Check In / Out or pick times manually.</span>
+              <button type="button" class="btn btn-sm" id="btn-shift-clear" style="padding:4px 9px; font-size:11px;">Clear</button>
+            </div>
           </div>
         </div>
 
@@ -876,33 +969,6 @@
           <div class="card summary-item">
             <span class="summary-label">Open Hrs</span>
             <span class="summary-value tabular" id="sum-open">14h</span>
-          </div>
-        </div>
-
-        <div id="today-perf-card" class="card perf-card">
-          <div class="perf-head">
-            <span class="perf-title">How Was My Day?</span>
-            <span class="perf-pill" id="perf-verdict-pill">Ready</span>
-          </div>
-          <p class="perf-verdict" id="perf-verdict-text">Ready when you are — add events or a quick personal note.</p>
-          <div class="perf-stats tabular">
-            <div class="perf-stat">
-              <span class="perf-stat-lbl">Done</span>
-              <span class="perf-stat-val" id="perf-done-val">0/0</span>
-            </div>
-            <div class="perf-stat">
-              <span class="perf-stat-lbl">On Time</span>
-              <span class="perf-stat-val" id="perf-ontime-val">0</span>
-            </div>
-            <div class="perf-stat pay-tap" id="perf-pay-tile" title="Tap to adjust pay rate in Settings">
-              <span class="perf-stat-lbl">Est. Day Pay</span>
-              <span class="perf-stat-val" id="perf-pay-val">—</span>
-              <span class="perf-stat-sub" id="perf-pay-sub">Set rate in Settings</span>
-            </div>
-          </div>
-          <div class="perf-note-row">
-            <input type="text" id="today-daily-note" class="perf-note-input" maxlength="240" placeholder="Quick follow-up or personal note for today...">
-            <button type="button" class="btn btn-sm" id="btn-save-daily-note" style="flex-shrink:0;">Save</button>
           </div>
         </div>
 
@@ -1960,7 +2026,8 @@
         blocks: [],
         shoppingItems: [],
         achievements: {},
-        dailyNotes: {}
+        dailyNotes: {},
+        shifts: {}
       };
 
       function loadState() {
@@ -1988,7 +2055,8 @@
             blocks: Array.isArray(parsed.blocks) ? parsed.blocks : [],
             shoppingItems: Array.isArray(parsed.shoppingItems) ? parsed.shoppingItems : [],
             achievements: parsed.achievements && typeof parsed.achievements === 'object' ? parsed.achievements : {},
-            dailyNotes: parsed.dailyNotes && typeof parsed.dailyNotes === 'object' ? parsed.dailyNotes : {}
+            dailyNotes: parsed.dailyNotes && typeof parsed.dailyNotes === 'object' ? parsed.dailyNotes : {},
+            shifts: parsed.shifts && typeof parsed.shifts === 'object' ? parsed.shifts : {}
           };
         } catch (err) {
           return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -2122,6 +2190,36 @@
         return price > 0 && pct > 0 ? price * (pct / 100) : 0;
       }
 
+      function getShiftStatsForDate(dateIso) {
+        if (!state.shifts || !dateIso) return { hasShift: false, isComplete: false, checkIn: '', checkOut: '', breakMin: 0, shiftMin: 0, invalidOvernight: false };
+        const s = state.shifts[dateIso];
+        if (!s || (!s.checkIn && !s.checkOut)) return { hasShift: false, isComplete: false, checkIn: '', checkOut: '', breakMin: 0, shiftMin: 0, invalidOvernight: false };
+        const ci = s.checkIn || '';
+        const co = s.checkOut || '';
+        const br = Math.max(0, Number(s.breakMin) || 0);
+        if (ci && co) {
+          const inM = timeToMin(ci);
+          const outM = timeToMin(co);
+          if (outM < inM) {
+            return { hasShift: true, isComplete: false, checkIn: ci, checkOut: co, breakMin: br, shiftMin: 0, invalidOvernight: true };
+          }
+          const net = Math.max(0, (outM - inM) - br);
+          return { hasShift: true, isComplete: true, checkIn: ci, checkOut: co, breakMin: br, shiftMin: net, invalidOvernight: false };
+        }
+        return { hasShift: true, isComplete: false, checkIn: ci, checkOut: co, breakMin: br, shiftMin: 0, invalidOvernight: false };
+      }
+      function formatNowHHMM() {
+        const d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+      function formatShiftHM(mins) {
+        if (!mins || mins <= 0) return '0h';
+        const h = Math.floor(mins / 60);
+        const m = Math.round(mins % 60);
+        if (h === 0) return m + 'm';
+        if (m === 0) return h + 'h';
+        return h + 'h ' + m + 'm';
+      }
       function computeDayStats(instances, isoForComm) {
         const workStartMin = timeToMin(state.settings.workStart || '06:00');
         const workEndMin = Math.max(workStartMin + 60, timeToMin(state.settings.workEnd || '20:00'));
@@ -2166,13 +2264,16 @@
         }
         if (cur) occupiedInWork += cur[1] - cur[0];
 
-        const hourlyPay = (paidWorkMin / 60) * hourlyRate;
+        const shiftInfo = isoForComm ? getShiftStatsForDate(isoForComm) : { isComplete: false, shiftMin: 0 };
+        const effectivePaidMin = shiftInfo.isComplete ? shiftInfo.shiftMin : paidWorkMin;
+        const hourlyPay = (effectivePaidMin / 60) * hourlyRate;
         const totalComm = blockComm + signupComm;
 
         return {
           clientCount, personalCount, meetingCount, adminCount, shoppingCount,
           clientMin, personalMin, otherMin,
-          bookedMinutes: rawBooked, paidWorkMin,
+          bookedMinutes: rawBooked, paidWorkMin: effectivePaidMin,
+          scheduledPaidMin: paidWorkMin, usedShift: shiftInfo.isComplete, shiftInfo,
           occupiedInWork, workTotal,
           openMinutes: Math.max(0, workTotal - occupiedInWork),
           conflictCount: conflicts,
@@ -2329,11 +2430,51 @@
         if (hasRate) {
           payValEl.textContent = formatMoney(stats.totalPay, 2);
           payValEl.style.color = 'var(--accent)';
-          paySubEl.textContent = formatCompactHours(stats.paidWorkMin) + ' work' + (stats.totalComm > 0 ? ' + comm.' : '');
+          paySubEl.textContent = stats.usedShift ? '(Shift ' + formatCompactHours(stats.paidWorkMin) + ')' : (stats.paidWorkMin > 0 ? '(' + formatCompactHours(stats.paidWorkMin) + ' sched.)' : '');
         } else {
           payValEl.textContent = '—';
           payValEl.style.color = 'var(--text-muted)';
-          paySubEl.textContent = 'Set rate in Settings';
+          paySubEl.textContent = '(set rate)';
+        }
+
+        // Update compact Work Shift strip
+        const sh = getShiftStatsForDate(selectedDate);
+        const inBtn = document.getElementById('btn-shift-in');
+        const outBtn = document.getElementById('btn-shift-out');
+        const hrsPill = document.getElementById('shift-hrs-pill');
+        inBtn.textContent = sh.checkIn ? 'In ' + formatTime(sh.checkIn) : 'Check In';
+        inBtn.classList.toggle('active', Boolean(sh.checkIn));
+        outBtn.textContent = sh.checkOut ? 'Out ' + formatTime(sh.checkOut) : 'Check Out';
+        outBtn.classList.toggle('active', Boolean(sh.checkOut));
+        if (sh.isComplete) {
+          hrsPill.textContent = formatShiftHM(sh.shiftMin);
+          hrsPill.classList.add('has-shift');
+        } else if (sh.invalidOvernight) {
+          hrsPill.textContent = 'Check';
+          hrsPill.classList.remove('has-shift');
+        } else {
+          hrsPill.textContent = sh.checkIn ? 'Active' : '—';
+          hrsPill.classList.remove('has-shift');
+        }
+        const inInp = document.getElementById('shift-in-input');
+        const outInp = document.getElementById('shift-out-input');
+        const brInp = document.getElementById('shift-break-input');
+        if (document.activeElement !== inInp) inInp.value = sh.checkIn || '';
+        if (document.activeElement !== outInp) outInp.value = sh.checkOut || '';
+        if (document.activeElement !== brInp) brInp.value = sh.breakMin ? String(sh.breakMin) : '';
+        const shiftPayNote = document.getElementById('shift-pay-note');
+        const hRate = Math.max(0, Number(state.settings.hourlyRate) || 0);
+        if (sh.invalidOvernight) {
+          shiftPayNote.textContent = 'Check Out is before Check In — adjust for same-day shift.';
+          shiftPayNote.style.color = 'var(--danger)';
+        } else if (sh.isComplete) {
+          shiftPayNote.style.color = 'var(--text-secondary)';
+          shiftPayNote.textContent = hRate > 0
+            ? formatCompactHours(sh.shiftMin) + ' shift · ' + formatMoney((sh.shiftMin / 60) * hRate, 2) + ' hourly'
+            : formatShiftHM(sh.shiftMin) + ' logged (set hourly rate in Settings)';
+        } else {
+          shiftPayNote.style.color = 'var(--text-muted)';
+          shiftPayNote.textContent = 'Tap Check In / Out or pick times manually.';
         }
 
         const pillEl = document.getElementById('perf-verdict-pill');
@@ -2390,23 +2531,19 @@
         document.getElementById('btn-open-shopping').textContent = shopTotal > 0 ? 'List (' + shopDone + '/' + shopTotal + ')' : 'List';
 
         const fabBtn = document.getElementById('btn-fab-add');
+        if (fabBtn) fabBtn.classList.toggle('hidden', activeTab !== 'today' && activeTab !== 'week');
         const container = document.getElementById('timeline-container');
         if (!instances.length) {
-          if (fabBtn && activeTab === 'today') fabBtn.classList.add('hidden');
           const emptyAll = state.blocks.length === 0 && state.clients.length === 0;
           container.innerHTML =
             '<div class="card empty-state">' +
               '<div class="empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>' +
-              '<h3 class="empty-title">' + (emptyAll ? 'Your schedule is clear' : 'No events on this day') + '</h3>' +
-              '<p class="empty-desc">' + (emptyAll ? 'Tap Add Event for quick presets, client sessions, family events, or an interactive shopping list.' : 'Add a session, meeting, family event, or shopping run for ' + formatShortDate(selectedDate) + '.') + '</p>' +
-              '<div class="empty-actions">' +
-                '<button type="button" class="btn btn-primary" data-action="open-add-block">Add Event</button>' +
-                (emptyAll ? '<button type="button" class="btn" data-action="load-example">Load example day</button>' : '') +
-              '</div>' +
+              '<h3 class="empty-title">' + (emptyAll ? 'Your day is open' : 'No events yet') + '</h3>' +
+              '<p class="empty-desc">' + (emptyAll ? 'Tap + Add Event below to plan a session, meeting, family time, or shopping list.' : 'Tap + Add Event below to schedule ' + formatShortDate(selectedDate) + '.') + '</p>' +
+              (emptyAll ? '<div class="empty-actions"><button type="button" class="btn" data-action="load-example">Load example day</button></div>' : '') +
             '</div>';
           return;
         }
-        if (fabBtn && activeTab === 'today') fabBtn.classList.remove('hidden');
 
         let html = '';
         for (const inst of instances) {
@@ -2506,7 +2643,7 @@
           if (stats.personalCount) parts.push(stats.personalCount + ' personal');
           if (stats.shoppingCount) parts.push(stats.shoppingCount + ' shopping');
           if (stats.adminCount) parts.push(stats.adminCount + ' admin');
-          const summaryStr = parts.length ? parts.join(' · ') : (weekFilter === 'all' ? 'Open day' : 'No matching blocks');
+          const summaryStr = parts.length ? parts.join(' · ') : (weekFilter === 'all' ? 'Open day' : 'No matching events');
 
           html +=
             '<button type="button" class="week-day-card' + (iso === today ? ' is-today' : '') + '" data-jump-date="' + iso + '">' +
@@ -2514,7 +2651,7 @@
                 '<div><span class="week-day-name">' + DOW_LONG[d.getDay()] + '</span><span class="week-day-date tabular">' + MONTHS_SHORT[d.getMonth()] + ' ' + d.getDate() + (iso === today ? ' · Today' : '') + '</span></div>' +
                 '<div class="week-day-hours tabular">' + formatCompactHours(stats.bookedMinutes) + '</div>' +
               '</div>' +
-              '<div class="week-day-counts"><span>' + escapeHtml(summaryStr) + '</span>' + (stats.conflictCount > 0 ? '<span class="badge-conflict">Overlap</span>' : '') + '</div>' +
+              '<div class="week-day-counts"><span>' + escapeHtml(summaryStr) + (fullStats.usedShift ? '<span class="shift-badge tabular">Shift ' + formatCompactHours(fullStats.paidWorkMin) + '</span>' : '') + '</span>' + (stats.conflictCount > 0 ? '<span class="badge-conflict">Overlap</span>' : '') + '</div>' +
               '<div class="ratio-track">' +
                 '<div class="ratio-seg-client" style="width:' + cPct + '%;"></div>' +
                 '<div class="ratio-seg-personal" style="width:' + pPct + '%;"></div>' +
@@ -2718,7 +2855,24 @@
           signupComm += computeClientCommission(c);
         }
 
-        const totalEarnings = (paidWorkMin / 60) * hourlyRate + blockComm + signupComm;
+        const shiftDatesSeen = new Set();
+        let effectiveStatsPaidMin = paidWorkMin;
+        if (state.shifts) {
+          const capEnd = today < toISO(new Date(currentYear, 11, 31)) ? today : toISO(new Date(currentYear, 11, 31));
+          let schedByDate = {};
+          for (const x of selInsts) {
+            if (paidCats.includes(x.block.category)) schedByDate[x.date] = (schedByDate[x.date] || 0) + x.duration;
+          }
+          for (const dIso of Object.keys(state.shifts)) {
+            if (dIso < currentYear + '-01-01' || dIso > capEnd) continue;
+            if (statsMonth !== 'all' && parseISO(dIso).getMonth() !== Number(statsMonth)) continue;
+            const sh = getShiftStatsForDate(dIso);
+            if (!sh.isComplete) continue;
+            shiftDatesSeen.add(dIso);
+            effectiveStatsPaidMin = effectiveStatsPaidMin - (schedByDate[dIso] || 0) + sh.shiftMin;
+          }
+        }
+        const totalEarnings = (Math.max(0, effectiveStatsPaidMin) / 60) * hourlyRate + blockComm + signupComm;
         const totalMin = clientMin + personalMin + otherMin;
         const weeklyAvgMin = totalMin / Math.max(1, activeWeeksSet.size);
         const compPct = selInsts.length ? Math.round((completedCount / selInsts.length) * 100) : 0;
@@ -3028,8 +3182,7 @@
         const target = document.getElementById('view-' + tab);
         if (target) target.classList.add('active');
         document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
-        const todayHasEvents = getInstancesForDate(selectedDate).length > 0;
-        document.getElementById('btn-fab-add').classList.toggle('hidden', tab !== 'today' || !todayHasEvents);
+        document.getElementById('btn-fab-add').classList.toggle('hidden', tab !== 'today' && tab !== 'week');
         if (tab === 'week') renderWeek();
         if (tab === 'clients') renderClients();
         if (tab === 'stats') renderStats();
@@ -3331,6 +3484,39 @@
         showToast(val ? 'Note saved for today' : 'Note cleared');
       };
       document.getElementById('btn-save-daily-note').addEventListener('click', saveDailyNote);
+
+      // Work Shift Check In / Check Out listeners
+      const updateShift = (patch) => {
+        if (!state.shifts) state.shifts = {};
+        const cur = state.shifts[selectedDate] || { checkIn: '', checkOut: '', breakMin: 0 };
+        const next = Object.assign({}, cur, patch);
+        if (!next.checkIn && !next.checkOut && !(Number(next.breakMin) > 0)) delete state.shifts[selectedDate];
+        else state.shifts[selectedDate] = next;
+        saveState();
+        renderAll();
+      };
+      document.getElementById('btn-shift-in').addEventListener('click', () => {
+        const now = formatNowHHMM();
+        updateShift({ checkIn: now });
+        showToast('Checked in at ' + formatTime(now));
+      });
+      document.getElementById('btn-shift-out').addEventListener('click', () => {
+        const now = formatNowHHMM();
+        updateShift({ checkOut: now });
+        showToast('Checked out at ' + formatTime(now));
+      });
+      document.getElementById('btn-shift-toggle').addEventListener('click', () => {
+        document.getElementById('shift-drawer').classList.toggle('open');
+      });
+      document.getElementById('shift-in-input').addEventListener('change', (e) => updateShift({ checkIn: e.target.value }));
+      document.getElementById('shift-out-input').addEventListener('change', (e) => updateShift({ checkOut: e.target.value }));
+      document.getElementById('shift-break-input').addEventListener('change', (e) => updateShift({ breakMin: Math.max(0, Number(e.target.value) || 0) }));
+      document.getElementById('btn-shift-clear').addEventListener('click', () => {
+        if (state.shifts) delete state.shifts[selectedDate];
+        saveState();
+        renderAll();
+        showToast('Shift cleared');
+      });
       document.getElementById('today-daily-note').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') { e.preventDefault(); saveDailyNote(); e.target.blur(); }
       });
