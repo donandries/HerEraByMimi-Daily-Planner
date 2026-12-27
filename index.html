@@ -473,6 +473,8 @@
     .block-actions { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
 
     .empty-state { padding: 20px 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    #timeline-container .empty-state { padding: 16px 18px 20px; text-align: left; align-items: flex-start; gap: 6px; padding-right: 120px; }
+    #timeline-container .empty-state .empty-desc { max-width: 100%; }
     .empty-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
     .empty-title { font-size: 16px; font-weight: 700; margin: 0; }
     .empty-desc { font-size: var(--font-sm); color: var(--text-muted); max-width: 340px; margin: 0; }
@@ -1172,7 +1174,6 @@
         </div>
         <div class="header-actions">
           <button type="button" class="btn btn-sm" id="btn-open-mycard">My Card</button>
-          <button type="button" class="btn btn-sm" id="btn-header-today">Today</button>
           <button type="button" class="btn-icon bordered" id="btn-quick-theme" title="Switch theme" aria-label="Switch theme">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
           </button>
@@ -2193,16 +2194,18 @@
         </button>
         <div class="qr-sub-grid">
           <div class="qr-sub-card">
-            <button type="button" class="qr-sub-frame" id="mc-qr-ig-btn" aria-label="Enlarge Instagram QR code" style="border:none;">
-              <canvas id="mc-qr-ig-canvas" width="148" height="148"></canvas>
-            </button>
             <a id="mc-ig-link" class="qr-sub-link" href="https://instagram.com/hererabymimi" target="_blank" rel="noopener noreferrer">@hererabymimi</a>
+            <button type="button" class="btn btn-sm" id="mc-qr-ig-btn" style="width:100%; justify-content:center; gap:5px; display:inline-flex; align-items:center; font-size:12px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="3" height="3"></rect><line x1="21" y1="14" x2="21" y2="21"></line><line x1="14" y1="21" x2="21" y2="21"></line></svg>
+              View QR
+            </button>
           </div>
           <div class="qr-sub-card">
-            <button type="button" class="qr-sub-frame" id="mc-qr-web-btn" aria-label="Enlarge Website QR code" style="border:none;">
-              <canvas id="mc-qr-web-canvas" width="148" height="148"></canvas>
-            </button>
             <a id="mc-web-link" class="qr-sub-link web" href="https://hererabymimi.com/" target="_blank" rel="noopener noreferrer">hererabymimi.com</a>
+            <button type="button" class="btn btn-sm" id="mc-qr-web-btn" style="width:100%; justify-content:center; gap:5px; display:inline-flex; align-items:center; font-size:12px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="3" height="3"></rect><line x1="21" y1="14" x2="21" y2="21"></line><line x1="14" y1="21" x2="21" y2="21"></line></svg>
+              View QR
+            </button>
           </div>
         </div>
       </div>
@@ -3944,9 +3947,6 @@
 
       /* EVENTS */
       document.querySelectorAll('.nav-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-      document.getElementById('btn-header-today').addEventListener('click', () => {
-        selectedDate = todayISO(); weekViewAnchor = selectedDate; switchTab('today'); renderToday();
-      });
       document.getElementById('btn-quick-theme').addEventListener('click', () => {
         const order = ['auto', 'midnight', 'oled', 'daylight'];
         state.settings.theme = order[(order.indexOf(state.settings.theme) + 1) % order.length];
@@ -4959,8 +4959,6 @@
         const igUrl = 'https://instagram.com/' + handle;
         const webUrl = normalizeWebsiteUrl(s.website);
         renderSimpleQRMatrix(document.getElementById('mc-qr-contact-canvas'), getMyQrVCardText());
-        renderSimpleQRMatrix(document.getElementById('mc-qr-ig-canvas'), igUrl);
-        renderSimpleQRMatrix(document.getElementById('mc-qr-web-canvas'), webUrl);
       }
       function openQrZoom(title, payload) {
         document.getElementById('qr-zoom-title').textContent = title;
