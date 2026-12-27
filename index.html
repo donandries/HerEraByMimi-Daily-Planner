@@ -55,7 +55,7 @@
     }
 
     html[data-theme="daylight"] {
-      color-scheme: light;
+      color-scheme: light !important;
       --bg: #f4f6f9;
       --surface: #ffffff;
       --surface-muted: #eceff4;
@@ -85,8 +85,8 @@
       --cat-shopping-fg: #b45309;
     }
 
-    html[data-theme="midnight"] {
-      color-scheme: dark;
+    :root, html[data-theme="midnight"] {
+      color-scheme: dark !important;
       --bg: #0c1322;
       --surface: #141e31;
       --surface-muted: #1b2840;
@@ -117,7 +117,7 @@
     }
 
     html[data-theme="oled"] {
-      color-scheme: dark;
+      color-scheme: dark !important;
       --bg: #000000;
       --surface: #0e1014;
       --surface-muted: #171b22;
@@ -221,7 +221,7 @@
     .app-shell {
       max-width: 720px; margin: 0 auto; min-height: 100vh;
       display: flex; flex-direction: column;
-      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 108px);
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 112px);
     }
 
     .app-header {
@@ -316,7 +316,7 @@
       background: var(--accent-fg); opacity: 0.9;
     }
 
-    .goal-card { padding: 13px 15px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; background: linear-gradient(150deg, var(--surface) 0%, var(--accent-soft) 140%); border-color: var(--accent-border); }
+    .goal-card { padding: 11px 13px; margin-bottom: 9px; display: flex; flex-direction: column; gap: 7px; background: linear-gradient(150deg, var(--surface) 0%, var(--accent-soft) 140%); border-color: var(--accent-border); }
     .goal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--font-xs); }
     .goal-title { font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
     .goal-status { font-weight: 700; color: var(--text); }
@@ -383,7 +383,7 @@
     .perf-chip strong { color: var(--text); font-weight: 700; }
     .perf-chip.pay-chip { cursor: pointer; }
     .shift-strip {
-      padding: 9px 12px; margin-bottom: 12px;
+      padding: 8px 11px; margin-bottom: 9px;
       display: flex; flex-direction: column; gap: 8px;
     }
     .shift-row {
@@ -472,8 +472,8 @@
     .block-quick-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
     .block-actions { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
 
-    .empty-state { padding: 32px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .empty-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+    .empty-state { padding: 20px 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .empty-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
     .empty-title { font-size: 16px; font-weight: 700; margin: 0; }
     .empty-desc { font-size: var(--font-sm); color: var(--text-muted); max-width: 340px; margin: 0; }
     .empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; width: 100%; }
@@ -600,14 +600,16 @@
     html[data-theme="midnight"] input[type="time"]::-webkit-calendar-picker-indicator,
     html[data-theme="oled"] input[type="date"]::-webkit-calendar-picker-indicator,
     html[data-theme="oled"] input[type="time"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.88) sepia(0.1) hue-rotate(130deg);
-      opacity: 0.9;
+      filter: brightness(0) invert(1) opacity(0.85) !important;
       cursor: pointer;
+      padding: 2px;
     }
     html[data-theme="daylight"] input[type="date"]::-webkit-calendar-picker-indicator,
     html[data-theme="daylight"] input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: none !important;
       opacity: 0.72;
       cursor: pointer;
+      padding: 2px;
     }
     .textarea { resize: vertical; min-height: 66px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -689,22 +691,6 @@
     .dow-chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 
     /* Shopping */
-    .shop-section-lbl {
-      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 5px;
-    }
-    .shop-recipe-row {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px;
-      scrollbar-width: none; -ms-overflow-style: none;
-    }
-    .shop-recipe-row::-webkit-scrollbar { display: none; }
-    .shop-recipe-pill {
-      flex-shrink: 0; padding: 7px 11px; border-radius: var(--radius-full);
-      border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent);
-      font-size: 12px; font-weight: 700; white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 5px;
-    }
-    .shop-recipe-pill:hover { border-color: var(--accent); }
     .shop-add-row { display: flex; gap: 7px; align-items: center; }
     .shop-plus-btn {
       width: 44px; height: 42px; flex-shrink: 0; padding: 0;
@@ -746,12 +732,17 @@
     .share-canvas-wrap canvas { width: 100%; max-width: 310px; height: auto; border-radius: 12px; display: block; box-shadow: var(--shadow-md); }
 
     .toast {
-      position: fixed; left: 50%; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 64px);
-      transform: translateX(-50%) translateY(10px); background: var(--text); color: var(--bg);
-      padding: 9px 14px; border-radius: var(--radius-full); font-size: var(--font-sm); font-weight: 600;
-      box-shadow: var(--shadow-md); opacity: 0; pointer-events: none;
+      position: fixed; left: 50%; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 74px);
+      transform: translateX(-50%) translateY(10px);
+      background: #1c2635; color: #f1f5f9; border: 1px solid var(--accent-border);
+      padding: 9px 16px; border-radius: var(--radius-full); font-size: var(--font-sm); font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease; z-index: 60;
       white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    html[data-theme="daylight"] .toast {
+      background: #0f172a; color: #f8fafc; border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -889,6 +880,53 @@
       margin-top: 4px;
     }
     .qr-box canvas { width: 156px; height: 156px; display: block; image-rendering: pixelated; }
+    .cal-trigger-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: var(--radius-full);
+      border: 1px solid transparent; background: transparent;
+      color: var(--text); font-family: inherit; font-size: var(--font-base); font-weight: 700;
+      letter-spacing: -0.015em; cursor: pointer;
+    }
+    .cal-trigger-btn:hover, .cal-trigger-btn:active {
+      background: var(--surface); border-color: var(--border);
+    }
+    .cal-trigger-btn svg { color: var(--accent); flex-shrink: 0; }
+    .cal-trigger-chev { color: var(--text-muted) !important; margin-left: -2px; }
+    .cal-head-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .cal-month-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin: 0; text-align: center; flex: 1; }
+    .cal-dow-row {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
+      text-align: center; font-size: 10.5px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
+    }
+    .cal-day-btn {
+      height: 44px; border-radius: 10px; border: 1px solid transparent;
+      background: transparent; color: var(--text);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      padding: 2px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .cal-day-btn:hover { background: var(--surface-muted); }
+    .cal-day-btn.is-outside { opacity: 0.34; }
+    .cal-day-btn.is-today { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .cal-day-btn.is-selected {
+      background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 700;
+    }
+    .cal-dots { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 5px; }
+    .cal-dot { width: 4.5px; height: 4.5px; border-radius: 50%; }
+    .cal-dot.work { background: var(--accent); }
+    .cal-dot.personal { background: var(--cat-personal-solid); }
+    .cal-dot.shift { background: #f59e0b; }
+    .cal-day-btn.is-selected .cal-dot { background: var(--accent-fg); opacity: 0.92; }
+    .cal-legend {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      font-size: 11px; color: var(--text-muted); padding-top: 2px;
+    }
+    .cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
   </style>
 </head>
 <body>
@@ -918,7 +956,11 @@
       <!-- TODAY VIEW -->
       <section id="view-today" class="view active" aria-label="Today schedule">
         <div class="week-nav-row">
-          <div class="week-label tabular" id="today-month-label">December 2026</div>
+          <button type="button" class="cal-trigger-btn tabular" id="btn-open-cal-today" aria-label="Open month calendar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span id="today-month-label">December 2026</span>
+            <svg class="cal-trigger-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
           <div class="week-nav-controls">
             <button type="button" class="btn-icon bordered" id="btn-prev-week" aria-label="Previous week">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -1024,7 +1066,7 @@
             <div class="day-heading-sub tabular" id="selected-day-hours">Working hours</div>
           </div>
           <div class="day-heading-actions">
-            <button type="button" class="btn btn-sm" id="btn-open-shopping">List</button>
+            <button type="button" class="btn btn-sm" id="btn-open-shopping">Shopping</button>
             <button type="button" class="btn btn-sm" id="btn-share-card">Share Card</button>
           </div>
         </div>
@@ -1059,7 +1101,11 @@
 
         <div id="week-overview-panel">
           <div class="week-nav-row">
-            <div class="week-label tabular" id="week-range-label">Week Range</div>
+            <button type="button" class="cal-trigger-btn tabular" id="btn-open-cal-week" aria-label="Open month calendar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span id="week-range-label">Week Range</span>
+              <svg class="cal-trigger-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
             <div class="week-nav-controls">
               <button type="button" class="btn btn-sm" id="btn-week-this">This Week</button>
               <button type="button" class="btn-icon bordered" id="btn-week-prev" aria-label="Previous week">
@@ -1331,15 +1377,14 @@
             </div>
           </div>
 
-          <div class="grid-2">
-            <div class="field">
-              <label for="set-instagram">Instagram Handle</label>
-              <input type="text" id="set-instagram" class="input" maxlength="50" placeholder="@hererabymimi">
-            </div>
-            <div class="field">
-              <label for="set-website">Website / Booking Link</label>
-              <input type="url" id="set-website" class="input" maxlength="160" placeholder="https://hererabymimi.com/">
-            </div>
+          <div class="field">
+            <label for="set-instagram">Instagram Handle</label>
+            <input type="text" id="set-instagram" class="input" maxlength="50" placeholder="@hererabymimi">
+          </div>
+
+          <div class="field">
+            <label for="set-website">Website / Booking Link</label>
+            <input type="url" id="set-website" class="input" maxlength="160" placeholder="https://hererabymimi.com/">
           </div>
 
           <div class="field">
@@ -1632,32 +1677,8 @@
         <div class="tick-bar-fill" id="shop-progress-bar" style="width:0%;"></div>
       </div>
 
-      <div>
-        <div class="shop-section-lbl">Quick Recipes & Bundles</div>
-        <div class="shop-recipe-row" id="shop-recipes">
-          <button type="button" class="shop-recipe-pill" data-recipe="breakfast">+ Protein Breakfast</button>
-          <button type="button" class="shop-recipe-pill" data-recipe="bowl">+ Chicken Bowl</button>
-          <button type="button" class="shop-recipe-pill" data-recipe="smoothie">+ Smoothie Run</button>
-          <button type="button" class="shop-recipe-pill" data-recipe="kids">+ Kids Snacks</button>
-          <button type="button" class="shop-recipe-pill" data-recipe="gym">+ Gym Essentials</button>
-        </div>
-      </div>
-
-      <div>
-        <div class="shop-section-lbl">Quick Items</div>
-        <div class="chip-row" id="shop-suggestions">
-          <button type="button" class="chip-btn" data-shop-add="Milk">Milk</button>
-          <button type="button" class="chip-btn" data-shop-add="Bread">Bread</button>
-          <button type="button" class="chip-btn" data-shop-add="Eggs">Eggs</button>
-          <button type="button" class="chip-btn" data-shop-add="Coffee">Coffee</button>
-          <button type="button" class="chip-btn" data-shop-add="Fruit">Fruit</button>
-          <button type="button" class="chip-btn" data-shop-add="Veggies">Veggies</button>
-          <button type="button" class="chip-btn" data-shop-add="Water">Water</button>
-        </div>
-      </div>
-
       <form class="shop-add-row" id="shop-add-form">
-        <input type="text" id="shop-item-input" class="input" maxlength="80" placeholder="Type an item & tap +..." autocomplete="off">
+        <input type="text" id="shop-item-input" class="input" maxlength="80" placeholder="Type an item..." autocomplete="off">
         <button type="submit" class="shop-plus-btn" aria-label="Add item">+</button>
       </form>
 
@@ -1935,6 +1956,35 @@
       <div class="backup-grid">
         <button type="button" class="btn btn-primary" id="btn-mc-save-vcf">Save Contact (.vcf)</button>
         <button type="button" class="btn" id="btn-mc-share">Share / Copy Info</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-MONTH CALENDAR PICKER MODAL -->
+  <div class="modal-backdrop" id="calendar-modal" role="dialog" aria-modal="true" aria-labelledby="month-cal-title">
+    <div class="modal-sheet" style="max-width:390px;">
+      <div class="cal-head-row">
+        <button type="button" class="btn-icon bordered" id="btn-cal-prev" aria-label="Previous month">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <h2 class="cal-month-title tabular" id="month-cal-title">December 2026</h2>
+        <button type="button" class="btn-icon bordered" id="btn-cal-next" aria-label="Next month">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+        <button type="button" class="btn-icon" data-close-modal="calendar-modal" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="cal-dow-row" id="cal-dow-row"></div>
+      <div class="cal-grid tabular" id="cal-days-grid"></div>
+      <div class="cal-legend">
+        <span><span class="cal-dot work"></span>Work</span>
+        <span><span class="cal-dot personal"></span>Personal</span>
+        <span><span class="cal-dot shift"></span>Shift</span>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" class="btn btn-sm" id="btn-cal-today">Jump to Today</button>
+        <button type="button" class="btn btn-sm btn-primary" data-close-modal="calendar-modal">Done</button>
       </div>
     </div>
   </div>
@@ -2369,7 +2419,7 @@
           'UID:' + uid,
           'DTSTART:' + dtStart,
           'DTEND:' + dtEnd,
-          'SUMMARY:' + escapeICS(block.title || 'Scheduled Block'),
+          'SUMMARY:' + escapeICS(block.title || 'Scheduled Event'),
           'DESCRIPTION:' + escapeICS(block.notes || ''),
           'LOCATION:' + escapeICS(block.location || '')
         ];
@@ -2582,7 +2632,7 @@
 
         const shopTotal = state.shoppingItems.length;
         const shopDone = state.shoppingItems.filter((x) => x.checked).length;
-        document.getElementById('btn-open-shopping').textContent = shopTotal > 0 ? 'List (' + shopDone + '/' + shopTotal + ')' : 'List';
+        document.getElementById('btn-open-shopping').textContent = shopTotal > 0 ? 'Shop ' + shopDone + '/' + shopTotal : 'Shopping';
 
         const fabBtn = document.getElementById('btn-fab-add');
         if (fabBtn) fabBtn.classList.toggle('hidden', activeTab !== 'today' && activeTab !== 'week');
@@ -3062,14 +3112,7 @@
         }
       }
 
-      /* SHOPPING & QUICK RECIPES */
-      const SHOPPING_RECIPES = {
-        breakfast: ['Eggs', 'Greek Yogurt', 'Berries', 'Oats'],
-        bowl: ['Chicken Breast', 'Rice', 'Avocado', 'Broccoli'],
-        smoothie: ['Spinach', 'Banana', 'Protein Powder', 'Almond Milk'],
-        kids: ['Apples', 'String Cheese', 'Crackers', 'Grapes'],
-        gym: ['Water', 'Electrolytes', 'Protein Bars']
-      };
+      /* SHOPPING */
       function renderShoppingList() {
         const items = state.shoppingItems;
         const done = items.filter((x) => x.checked).length;
@@ -3079,7 +3122,7 @@
 
         const wrap = document.getElementById('shop-list-container');
         if (!items.length) {
-          wrap.innerHTML = '<div class="field-hint" style="text-align:center; padding:16px 8px;">Tap a recipe above or type an item and press + to build your list.</div>';
+          wrap.innerHTML = '<div class="field-hint" style="text-align:center; padding:16px 8px;">Type an item above and tap + to add it to your list.</div>';
           return;
         }
         wrap.innerHTML = items.map((it) =>
@@ -3111,22 +3154,7 @@
         }
         return true;
       }
-      function addShoppingRecipe(recipeKey) {
-        const list = SHOPPING_RECIPES[recipeKey];
-        if (!list) return;
-        let added = 0;
-        for (const item of list) {
-          if (addShoppingItem(item, true)) added++;
-        }
-        if (added > 0) {
-          saveState();
-          renderShoppingList();
-          renderToday();
-          showToast('Added ' + added + ' item' + (added === 1 ? '' : 's'));
-        } else {
-          showToast('All items already on list');
-        }
-      }
+
       function openShoppingModal() {
         renderShoppingList();
         openModal('shopping-modal');
@@ -3638,14 +3666,7 @@
         inp.value = '';
         inp.focus();
       });
-      document.getElementById('shop-recipes').addEventListener('click', (e) => {
-        const b = e.target.closest('[data-recipe]'); if (!b) return;
-        addShoppingRecipe(b.dataset.recipe);
-      });
-      document.getElementById('shop-suggestions').addEventListener('click', (e) => {
-        const b = e.target.closest('[data-shop-add]'); if (!b) return;
-        addShoppingItem(b.dataset.shopAdd);
-      });
+
       document.getElementById('shop-list-container').addEventListener('click', (e) => {
         if (e.target.closest('[data-shop-focus]')) { document.getElementById('shop-item-input').focus(); return; }
         const tog = e.target.closest('[data-shop-toggle]');
@@ -3760,6 +3781,82 @@
       document.getElementById('btn-week-prev').addEventListener('click', () => { weekViewAnchor = addDays(weekViewAnchor, -7); renderWeek(); });
       document.getElementById('btn-week-next').addEventListener('click', () => { weekViewAnchor = addDays(weekViewAnchor, 7); renderWeek(); });
       document.getElementById('btn-week-this').addEventListener('click', () => { weekViewAnchor = todayISO(); renderWeek(); });
+
+      /* FULL-MONTH CALENDAR PICKER */
+      let calViewYear = parseISO(selectedDate).getFullYear();
+      let calViewMonth = parseISO(selectedDate).getMonth();
+      function renderCalendarModal() {
+        const today = todayISO();
+        const startDay = Number(state.settings.weekStartDay) || 0;
+        document.getElementById('month-cal-title').textContent = MONTHS_LONG[calViewMonth] + ' ' + calViewYear;
+
+        let dowHtml = '';
+        for (let i = 0; i < 7; i++) {
+          dowHtml += '<span>' + DOW_SHORT[(startDay + i) % 7].slice(0, 2) + '</span>';
+        }
+        document.getElementById('cal-dow-row').innerHTML = dowHtml;
+
+        const firstOfMonth = new Date(calViewYear, calViewMonth, 1);
+        const offset = (firstOfMonth.getDay() - startDay + 7) % 7;
+        const gridStart = new Date(calViewYear, calViewMonth, 1 - offset);
+        let gridHtml = '';
+        for (let cell = 0; cell < 42; cell++) {
+          const d = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + cell);
+          const iso = toISO(d);
+          const inMonth = d.getMonth() === calViewMonth;
+          const isToday = iso === today;
+          const isSel = iso === selectedDate;
+          const insts = getInstancesForDate(iso);
+          const hasWork = insts.some((x) => x.block.category !== 'personal' && x.block.category !== 'shopping');
+          const hasPersonal = insts.some((x) => x.block.category === 'personal' || x.block.category === 'shopping');
+          const hasShift = Boolean(state.shifts && state.shifts[iso] && (state.shifts[iso].checkIn || state.shifts[iso].checkOut));
+          const cls = ['cal-day-btn'];
+          if (!inMonth) cls.push('is-outside');
+          if (isToday) cls.push('is-today');
+          if (isSel) cls.push('is-selected');
+          let dots = '';
+          if (hasWork) dots += '<span class="cal-dot work"></span>';
+          if (hasPersonal) dots += '<span class="cal-dot personal"></span>';
+          if (hasShift) dots += '<span class="cal-dot shift"></span>';
+          gridHtml += '<button type="button" class="' + cls.join(' ') + '" data-cal-pick="' + iso + '"><span>' + d.getDate() + '</span><span class="cal-dots">' + dots + '</span></button>';
+        }
+        document.getElementById('cal-days-grid').innerHTML = gridHtml;
+      }
+      function openCalendarModal(anchorIso) {
+        const d = parseISO(anchorIso || selectedDate || todayISO());
+        calViewYear = d.getFullYear();
+        calViewMonth = d.getMonth();
+        renderCalendarModal();
+        openModal('calendar-modal');
+      }
+      document.getElementById('btn-open-cal-today').addEventListener('click', () => openCalendarModal(selectedDate));
+      document.getElementById('btn-open-cal-week').addEventListener('click', () => openCalendarModal(weekViewAnchor || selectedDate));
+      document.getElementById('btn-cal-prev').addEventListener('click', () => {
+        calViewMonth--;
+        if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+        renderCalendarModal();
+      });
+      document.getElementById('btn-cal-next').addEventListener('click', () => {
+        calViewMonth++;
+        if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+        renderCalendarModal();
+      });
+      document.getElementById('btn-cal-today').addEventListener('click', () => {
+        const t = todayISO();
+        selectedDate = t;
+        weekViewAnchor = t;
+        closeModal('calendar-modal');
+        renderAll();
+      });
+      document.getElementById('cal-days-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cal-pick]');
+        if (!btn) return;
+        const iso = btn.dataset.calPick;
+        selectedDate = iso;
+        weekViewAnchor = iso;
+        closeModal('calendar-modal');
+        renderAll();
+      });
       document.getElementById('view-week').addEventListener('click', (e) => {
         const card = e.target.closest('[data-jump-date]'); if (!card) return;
         selectedDate = card.dataset.jumpDate; switchTab('today'); renderToday();
@@ -3851,9 +3948,9 @@
       document.getElementById('btn-import-json').addEventListener('click', () => { const inp = document.getElementById('import-file-input'); inp.value = ''; inp.click(); });
       document.getElementById('import-file-input').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) importJSONFile(f); });
       document.getElementById('btn-clear-all').addEventListener('click', () => {
-        showConfirm('Reset all data?', 'This will permanently delete all schedule blocks, clients, and shopping list items stored on this device.', [
+        showConfirm('Reset all data?', 'This will permanently delete all scheduled events, clients, shifts, notes, and shopping items stored on this device.', [
           { label: 'Cancel' },
-          { label: 'Reset Everything', cls: 'btn-danger', onClick: () => { state.blocks = []; state.clients = []; state.shoppingItems = []; saveState(); renderAll(); showToast('All data cleared'); } }
+          { label: 'Reset Everything', cls: 'btn-danger', onClick: () => { state.blocks = []; state.clients = []; state.shoppingItems = []; state.dailyNotes = {}; state.shifts = {}; saveState(); renderAll(); showToast('All data cleared'); } }
         ]);
       });
 
