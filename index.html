@@ -930,6 +930,165 @@
       font-weight: 700;
       border-radius: 12px;
     }
+    .qr-hero-box {
+      margin-top: 12px;
+      padding: 12px 12px 10px;
+      background: #ffffff;
+      border-radius: 18px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      cursor: pointer;
+    }
+    .qr-hero-box canvas {
+      width: 196px;
+      height: 196px;
+      display: block;
+      image-rendering: pixelated;
+    }
+    .qr-hero-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.01em;
+    }
+    .qr-sub-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .qr-sub-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 8px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    html[data-theme="daylight"] .qr-sub-card {
+      background: #f8fafc;
+    }
+    .qr-sub-frame {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .qr-sub-frame canvas {
+      width: 104px;
+      height: 104px;
+      display: block;
+      image-rendering: pixelated;
+    }
+    .qr-sub-link {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56,168,156,0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56,168,156,0.28);
+    }
+    .qr-sub-link.web {
+      background: var(--surface-2, rgba(255,255,255,0.06));
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .qr-zoom-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(0,0,0,0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .qr-zoom-backdrop.open { display: flex; }
+    .qr-zoom-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+    .qr-zoom-card canvas {
+      width: 268px;
+      height: 268px;
+      display: block;
+      image-rendering: pixelated;
+    }
+    .qr-zoom-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      text-align: center;
+    }
+    .qr-zoom-hint {
+      font-size: 11.5px;
+      color: #475569;
+      text-align: center;
+    }
+    .mycard-share-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    .mycard-share-grid .btn { width: 100%; font-size: 13px; padding: 10px 12px; }
+    .mycard-nfc-status {
+      font-size: 11.5px; color: var(--accent); text-align: center;
+      min-height: 0; margin: 0; display: none;
+    }
+    .mycard-nfc-status.show { display: block; margin-top: 2px; }
+    .mc-share-picker {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--surface-2, rgba(255,255,255,0.05));
+      border: 1px solid var(--border);
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mc-share-picker.show { display: flex; }
+    .mc-share-picker-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .mc-share-picker-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mc-share-picker-row .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 12px;
+    }
     .qr-toggle {
       display: inline-flex; gap: 4px; margin-top: 10px; padding: 3px;
       border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.08);
@@ -2028,17 +2187,23 @@
         <div class="mycard-role" id="mc-studio" style="color:#7de0d5; font-weight:600;">Personal Trainer · Nutrition Coach · Boudoir Artist</div>
         <div class="mycard-role" id="mc-cred" style="display:none;"></div>
         <div class="mycard-role tabular" id="mc-contact-line" style="margin-top:6px; font-size:12px;"></div>
-        <div class="mycard-links">
-          <a id="mc-ig-link" class="mycard-ig" href="https://instagram.com/hererabymimi" target="_blank" rel="noopener noreferrer">@hererabymimi</a>
-          <a id="mc-web-link" class="mycard-web" href="https://hererabymimi.com/" target="_blank" rel="noopener noreferrer">hererabymimi.com</a>
-        </div>
-        <div class="qr-toggle" id="mc-qr-toggle" role="group" aria-label="QR code destination">
-          <button type="button" class="active" data-qr-mode="website">Website QR</button>
-          <button type="button" data-qr-mode="instagram">Instagram QR</button>
-        </div>
-        <div class="qr-box">
-          <canvas id="mc-qr-canvas" width="156" height="156"></canvas>
-          <span style="font-size:10.5px; font-weight:700; color:#334155;" id="mc-qr-label">Scan to visit hererabymimi.com</span>
+        <button type="button" class="qr-hero-box" id="mc-qr-contact-btn" aria-label="Enlarge Contact QR code" style="border:none;">
+          <canvas id="mc-qr-contact-canvas" width="244" height="244"></canvas>
+          <span class="qr-hero-label">Scan to save contact</span>
+        </button>
+        <div class="qr-sub-grid">
+          <div class="qr-sub-card">
+            <button type="button" class="qr-sub-frame" id="mc-qr-ig-btn" aria-label="Enlarge Instagram QR code" style="border:none;">
+              <canvas id="mc-qr-ig-canvas" width="148" height="148"></canvas>
+            </button>
+            <a id="mc-ig-link" class="qr-sub-link" href="https://instagram.com/hererabymimi" target="_blank" rel="noopener noreferrer">@hererabymimi</a>
+          </div>
+          <div class="qr-sub-card">
+            <button type="button" class="qr-sub-frame" id="mc-qr-web-btn" aria-label="Enlarge Website QR code" style="border:none;">
+              <canvas id="mc-qr-web-canvas" width="148" height="148"></canvas>
+            </button>
+            <a id="mc-web-link" class="qr-sub-link web" href="https://hererabymimi.com/" target="_blank" rel="noopener noreferrer">hererabymimi.com</a>
+          </div>
         </div>
       </div>
 
@@ -2061,6 +2226,15 @@
         <button type="button" class="btn" id="btn-mc-save-vcf">Save .vcf</button>
       </div>
       <div class="mycard-nfc-status" id="mc-nfc-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- QR ZOOM OVERLAY -->
+  <div class="qr-zoom-backdrop" id="qr-zoom-overlay" role="dialog" aria-modal="true" aria-label="Enlarged QR Code">
+    <div class="qr-zoom-card">
+      <div class="qr-zoom-title" id="qr-zoom-title">Scan to save contact</div>
+      <canvas id="qr-zoom-canvas" width="320" height="320"></canvas>
+      <div class="qr-zoom-hint">Tap anywhere to close</div>
     </div>
   </div>
 
@@ -4502,53 +4676,79 @@
         return clean || 'hererabymimi';
       }
       function renderSimpleQRMatrix(canvas, text) {
-        // Lightweight offline Byte-mode QR Code v1-v4 ECC-L generator (ISO/IEC 18004)
+        // ISO/IEC 18004 Byte-mode QR Code v1-v16 ECC-L (up to 586 UTF-8 bytes)
         const ctx = canvas.getContext('2d');
         const S = canvas.width;
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, S, S);
 
-        const dataBytes = [];
-        for (let i = 0; i < text.length; i++) {
-          const code = text.charCodeAt(i);
-          if (code < 128) dataBytes.push(code);
-          else dataBytes.push(63);
-        }
-        // Choose version (1..4) ECC-L byte capacities: 17, 32, 53, 78
-        const caps = [
-          { v: 1, size: 21, dataCw: 19, ecCw: 7, maxBytes: 17, align: [] },
-          { v: 2, size: 25, dataCw: 34, ecCw: 10, maxBytes: 32, align: [6, 18] },
-          { v: 3, size: 29, dataCw: 55, ecCw: 15, maxBytes: 53, align: [6, 22] },
-          { v: 4, size: 33, dataCw: 80, ecCw: 20, maxBytes: 78, align: [6, 26] }
-        ];
-        const ver = caps.find((c) => dataBytes.length <= c.maxBytes) || caps[3];
-        const payload = dataBytes.slice(0, ver.maxBytes);
+        const utf8 = (typeof TextEncoder !== 'undefined')
+          ? Array.from(new TextEncoder().encode(String(text || '')))
+          : Array.from(unescape(encodeURIComponent(String(text || '')))).map((ch) => ch.charCodeAt(0));
 
-        // Bit buffer: mode 0100 (byte) + len (8 bits) + data + terminator + pad
+        // [version, totalDataCw, ecCwPerBlock, g1Blocks, g1DataCw, g2Blocks, g2DataCw, alignCoords, remBits]
+        const SPECS = [
+          null,
+          [1,  19,  7, 1, 19, 0,  0, [],                 0],
+          [2,  34, 10, 1, 34, 0,  0, [6, 18],            7],
+          [3,  55, 15, 1, 55, 0,  0, [6, 22],            7],
+          [4,  80, 20, 1, 80, 0,  0, [6, 26],            7],
+          [5, 108, 26, 1, 108, 0, 0, [6, 30],            7],
+          [6, 136, 18, 2, 68, 0,  0, [6, 34],            7],
+          [7, 156, 20, 2, 78, 0,  0, [6, 22, 38],        0],
+          [8, 194, 24, 2, 97, 0,  0, [6, 24, 42],        0],
+          [9, 232, 30, 2, 116, 0, 0, [6, 26, 46],        0],
+          [10, 274, 18, 2, 68, 2, 69, [6, 28, 50],       0],
+          [11, 324, 20, 4, 81, 0,  0, [6, 30, 54],       0],
+          [12, 370, 24, 2, 92, 2, 93, [6, 32, 58],       0],
+          [13, 428, 26, 4, 107, 0, 0, [6, 34, 62],       0],
+          [14, 461, 30, 3, 115, 1, 116, [6, 26, 46, 66], 3],
+          [15, 523, 22, 5, 87, 1, 88, [6, 26, 48, 70],   3],
+          [16, 589, 24, 5, 98, 1, 99, [6, 26, 50, 74],   3]
+        ];
+        let spec = null;
+        for (let v = 1; v < SPECS.length; v++) {
+          const sp = SPECS[v];
+          const lenBits = v <= 9 ? 8 : 16;
+          const maxBytes = Math.floor((sp[1] * 8 - 4 - lenBits) / 8);
+          if (utf8.length <= maxBytes) { spec = sp; break; }
+        }
+        if (!spec) spec = SPECS[16];
+
+        const [V, totalDataCw, ecCw, g1B, g1D, g2B, g2D, align, remBits] = spec;
+        const N = 17 + 4 * V;
+        const lenBits = V <= 9 ? 8 : 16;
+        const maxPayload = Math.floor((totalDataCw * 8 - 4 - lenBits) / 8);
+        const payload = utf8.slice(0, maxPayload);
+
         const bits = [];
         const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
         pushBits(0b0100, 4);
-        pushBits(payload.length, 8);
+        pushBits(payload.length, lenBits);
         payload.forEach((b) => pushBits(b, 8));
-        pushBits(0, Math.min(4, ver.dataCw * 8 - bits.length));
+        pushBits(0, Math.min(4, totalDataCw * 8 - bits.length));
         while (bits.length % 8 !== 0) bits.push(0);
-        const dataCw = [];
+
+        const rawData = [];
         for (let i = 0; i < bits.length; i += 8) {
           let byte = 0;
           for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
-          dataCw.push(byte);
+          rawData.push(byte);
         }
         let padToggle = true;
-        while (dataCw.length < ver.dataCw) { dataCw.push(padToggle ? 0xEC : 0x11); padToggle = !padToggle; }
+        while (rawData.length < totalDataCw) {
+          rawData.push(padToggle ? 0xEC : 0x11);
+          padToggle = !padToggle;
+        }
 
-        // GF(256) Reed-Solomon ECC
         const exp = new Array(512), log = new Array(256);
         let x = 1;
         for (let i = 0; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x & 256) x ^= 0x11D; }
         for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
         const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : exp[log[a] + log[b]];
+
         let gen = [1];
-        for (let i = 0; i < ver.ecCw; i++) {
+        for (let i = 0; i < ecCw; i++) {
           const next = new Array(gen.length + 1).fill(0);
           for (let j = 0; j < gen.length; j++) {
             next[j] ^= gen[j];
@@ -4556,24 +4756,46 @@
           }
           gen = next;
         }
-        const msg = dataCw.concat(new Array(ver.ecCw).fill(0));
-        for (let i = 0; i < dataCw.length; i++) {
-          const coef = msg[i];
-          if (coef !== 0) {
-            for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], coef);
+        const rsEncode = (data) => {
+          const msg = data.concat(new Array(ecCw).fill(0));
+          for (let i = 0; i < data.length; i++) {
+            const coef = msg[i];
+            if (coef !== 0) {
+              for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+          return msg.slice(data.length);
+        };
+
+        const dataBlocks = [], ecBlocks = [];
+        let offset = 0;
+        for (let i = 0; i < g1B; i++) {
+          const blk = rawData.slice(offset, offset + g1D); offset += g1D;
+          dataBlocks.push(blk); ecBlocks.push(rsEncode(blk));
+        }
+        for (let i = 0; i < g2B; i++) {
+          const blk = rawData.slice(offset, offset + g2D); offset += g2D;
+          dataBlocks.push(blk); ecBlocks.push(rsEncode(blk));
+        }
+        const maxD = Math.max(g1D, g2D);
+        const fullCw = [];
+        for (let i = 0; i < maxD; i++) {
+          for (let b = 0; b < dataBlocks.length; b++) {
+            if (i < dataBlocks[b].length) fullCw.push(dataBlocks[b][i]);
           }
         }
-        const fullCw = dataCw.concat(msg.slice(dataCw.length));
+        for (let i = 0; i < ecCw; i++) {
+          for (let b = 0; b < ecBlocks.length; b++) fullCw.push(ecBlocks[b][i]);
+        }
         const allBits = [];
         fullCw.forEach((b) => { for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1); });
+        for (let i = 0; i < remBits; i++) allBits.push(0);
 
-        // Matrix setup
-        const N = ver.size;
-        const mat = Array.from({ length: N }, () => new Array(N).fill(null));
+        const baseMat = Array.from({ length: N }, () => new Array(N).fill(0));
         const isFunc = Array.from({ length: N }, () => new Array(N).fill(false));
-        const setMod = (r, c, val, fn) => {
+        const setMod = (m, r, c, val, fn) => {
           if (r < 0 || c < 0 || r >= N || c >= N) return;
-          mat[r][c] = val ? 1 : 0;
+          m[r][c] = val ? 1 : 0;
           if (fn) isFunc[r][c] = true;
         };
         const finder = (r0, c0) => {
@@ -4581,66 +4803,126 @@
             for (let dc = -1; dc <= 7; dc++) {
               const inB = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
               const dark = inB && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
-              setMod(r0 + dr, c0 + dc, dark, true);
+              setMod(baseMat, r0 + dr, c0 + dc, dark, true);
             }
           }
         };
         finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
-        for (let i = 8; i < N - 8; i++) { setMod(6, i, i % 2 === 0, true); setMod(i, 6, i % 2 === 0, true); }
-        setMod(N - 8, 8, true, true);
-        if (ver.align.length >= 2) {
-          const ar = ver.align[1], ac = ver.align[1];
-          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
-            setMod(ar + dr, ac + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0), true);
-          }
+        for (let i = 8; i < N - 8; i++) {
+          setMod(baseMat, 6, i, i % 2 === 0, true);
+          setMod(baseMat, i, 6, i % 2 === 0, true);
         }
-        // Reserve format info
-        for (let i = 0; i <= 8; i++) {
-          if (!isFunc[8][i]) { setMod(8, i, false, true); }
-          if (!isFunc[i][8]) { setMod(i, 8, false, true); }
-        }
-        for (let i = N - 8; i < N; i++) {
-          if (!isFunc[8][i]) setMod(8, i, false, true);
-          if (!isFunc[i][8]) setMod(i, 8, false, true);
-        }
-        // Data placement (mask 0: (r+c)%2 === 0)
-        let bi = 0, up = true;
-        for (let col = N - 1; col > 0; col -= 2) {
-          if (col === 6) col--;
-          for (let i = 0; i < N; i++) {
-            const r = up ? N - 1 - i : i;
-            for (let dc = 0; dc < 2; dc++) {
-              const c = col - dc;
-              if (!isFunc[r][c]) {
-                const rawBit = bi < allBits.length ? allBits[bi++] : 0;
-                const masked = rawBit ^ (((r + c) % 2 === 0) ? 1 : 0);
-                setMod(r, c, masked, false);
+        setMod(baseMat, N - 8, 8, true, true);
+
+        if (align.length >= 2) {
+          for (let i = 0; i < align.length; i++) {
+            for (let j = 0; j < align.length; j++) {
+              if ((i === 0 && j === 0) || (i === 0 && j === align.length - 1) || (i === align.length - 1 && j === 0)) continue;
+              const ar = align[i], ac = align[j];
+              for (let dr = -2; dr <= 2; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                  setMod(baseMat, ar + dr, ac + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0), true);
+                }
               }
             }
           }
-          up = !up;
         }
-        // Format string for ECC-L (01) + Mask 0 (000) -> BCH + XOR 101010000010010 = 111011111000100 (0x77C4)
-        const fmt = 0x77C4;
-        const fbit = (i) => (fmt >> i) & 1;
-        for (let i = 0; i <= 5; i++) setMod(8, i, fbit(14 - i), true);
-        setMod(8, 7, fbit(8), true); setMod(8, 8, fbit(7), true); setMod(7, 8, fbit(6), true);
-        for (let i = 0; i <= 5; i++) setMod(5 - i, 8, fbit(5 - i), true);
-        for (let i = 0; i <= 7; i++) setMod(N - 1 - i, 8, fbit(14 - i), true);
-        for (let i = 0; i <= 6; i++) setMod(8, N - 7 + i, fbit(6 - i), true);
+        for (let i = 0; i <= 8; i++) {
+          if (!isFunc[8][i]) setMod(baseMat, 8, i, false, true);
+          if (!isFunc[i][8]) setMod(baseMat, i, 8, false, true);
+        }
+        for (let i = N - 8; i < N; i++) {
+          if (!isFunc[8][i]) setMod(baseMat, 8, i, false, true);
+          if (!isFunc[i][8]) setMod(baseMat, i, 8, false, true);
+        }
+        if (V >= 7) {
+          let rem = V;
+          for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1F25);
+          const verInfo = (V << 12) | rem;
+          for (let i = 0; i < 18; i++) {
+            const bit = (verInfo >> i) & 1;
+            const a = N - 11 + (i % 3);
+            const b = Math.floor(i / 3);
+            setMod(baseMat, b, a, bit, true);
+            setMod(baseMat, a, b, bit, true);
+          }
+        }
 
-        const quiet = 2;
-        const scale = Math.floor(S / (N + quiet * 2));
+        const FMT_L = [0x77C4, 0x72F3, 0x7DAA, 0x789D, 0x662F, 0x6318, 0x6C41, 0x6976];
+        const maskCond = (m, r, c) => {
+          switch (m) {
+            case 0: return (r + c) % 2 === 0;
+            case 1: return r % 2 === 0;
+            case 2: return c % 3 === 0;
+            case 3: return (r + c) % 3 === 0;
+            case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+            case 5: return ((r * c) % 2 + (r * c) % 3) === 0;
+            case 6: return (((r * c) % 2 + (r * c) % 3) % 2) === 0;
+            case 7: return (((r + c) % 2 + (r * c) % 3) % 2) === 0;
+          }
+        };
+        let bestMat = null, bestScore = Infinity;
+        for (let m = 0; m < 8; m++) {
+          const mat = baseMat.map((row) => row.slice());
+          let bi = 0, up = true;
+          for (let col = N - 1; col > 0; col -= 2) {
+            if (col === 6) col--;
+            for (let i = 0; i < N; i++) {
+              const r = up ? N - 1 - i : i;
+              for (let dc = 0; dc < 2; dc++) {
+                const c = col - dc;
+                if (!isFunc[r][c]) {
+                  const rawBit = bi < allBits.length ? allBits[bi++] : 0;
+                  mat[r][c] = rawBit ^ (maskCond(m, r, c) ? 1 : 0);
+                }
+              }
+            }
+            up = !up;
+          }
+          const fmt = FMT_L[m];
+          const fbit = (i) => (fmt >> i) & 1;
+          for (let i = 0; i <= 5; i++) mat[8][i] = fbit(14 - i);
+          mat[8][7] = fbit(8); mat[8][8] = fbit(7); mat[7][8] = fbit(6);
+          for (let i = 0; i <= 5; i++) mat[5 - i][8] = fbit(5 - i);
+          for (let i = 0; i <= 7; i++) mat[N - 1 - i][8] = fbit(14 - i);
+          for (let i = 0; i <= 6; i++) mat[8][N - 7 + i] = fbit(6 - i);
+
+          let score = 0, darkCount = 0;
+          for (let r = 0; r < N; r++) {
+            let run = 1;
+            for (let c = 0; c < N; c++) {
+              darkCount += mat[r][c];
+              if (c > 0) {
+                if (mat[r][c] === mat[r][c - 1]) run++;
+                else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+              }
+            }
+            if (run >= 5) score += 3 + (run - 5);
+          }
+          for (let c = 0; c < N; c++) {
+            let run = 1;
+            for (let r = 1; r < N; r++) {
+              if (mat[r][c] === mat[r - 1][c]) run++;
+              else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+            }
+            if (run >= 5) score += 3 + (run - 5);
+          }
+          const pct = Math.abs((darkCount * 100) / (N * N) - 50);
+          score += Math.floor(pct / 5) * 10;
+          if (score < bestScore) { bestScore = score; bestMat = mat; }
+        }
+
+        const quiet = 3;
+        const scale = Math.max(1, Math.floor(S / (N + quiet * 2)));
         const off = Math.floor((S - N * scale) / 2);
         ctx.fillStyle = '#0f172a';
         for (let r = 0; r < N; r++) {
           for (let c = 0; c < N; c++) {
-            if (mat[r][c]) ctx.fillRect(off + c * scale, off + r * scale, scale, scale);
+            if (bestMat[r][c]) ctx.fillRect(off + c * scale, off + r * scale, scale, scale);
           }
         }
       }
 
-      let myCardQrMode = 'website';
       function normalizeWebsiteUrl(u) {
         const raw = String(u || 'https://hererabymimi.com/').trim();
         if (!raw) return 'https://hererabymimi.com/';
@@ -4649,19 +4931,41 @@
       function formatWebsiteDisplay(u) {
         return normalizeWebsiteUrl(u).replace(/^https?:\/\//i, '').replace(/\/+$/, '');
       }
+      function getMyQrVCardText() {
+        const s = state.settings;
+        const handle = normalizeIgHandle(s.instagram);
+        const igUrl = 'https://instagram.com/' + handle;
+        const webUrl = normalizeWebsiteUrl(s.website);
+        const fmtPhone = formatUSPhone(s.myPhone || '');
+        const email = (s.myEmail || '').trim();
+        const lines = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:Andries;Mimi;;;',
+          'FN:Mimi Andries',
+          'ORG:Life Time',
+          'TITLE:DPT Life Time | Personal Trainer | Nutrition Coach | Boudoir Artist'
+        ];
+        if (fmtPhone) lines.push('TEL;TYPE=CELL:' + fmtPhone);
+        if (email) lines.push('EMAIL:' + email);
+        lines.push('URL:' + webUrl);
+        lines.push('NOTE:Instagram: ' + igUrl);
+        lines.push('END:VCARD');
+        return lines.join('\r\n');
+      }
       function updateMyCardQR() {
         const s = state.settings;
         const handle = normalizeIgHandle(s.instagram);
         const igUrl = 'https://instagram.com/' + handle;
         const webUrl = normalizeWebsiteUrl(s.website);
-        const qrTarget = myCardQrMode === 'instagram' ? igUrl : webUrl;
-        document.querySelectorAll('#mc-qr-toggle [data-qr-mode]').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.qrMode === myCardQrMode);
-        });
-        document.getElementById('mc-qr-label').textContent = myCardQrMode === 'instagram'
-          ? 'Scan to follow @' + handle
-          : 'Scan to visit ' + formatWebsiteDisplay(webUrl);
-        renderSimpleQRMatrix(document.getElementById('mc-qr-canvas'), qrTarget);
+        renderSimpleQRMatrix(document.getElementById('mc-qr-contact-canvas'), getMyQrVCardText());
+        renderSimpleQRMatrix(document.getElementById('mc-qr-ig-canvas'), igUrl);
+        renderSimpleQRMatrix(document.getElementById('mc-qr-web-canvas'), webUrl);
+      }
+      function openQrZoom(title, payload) {
+        document.getElementById('qr-zoom-title').textContent = title;
+        renderSimpleQRMatrix(document.getElementById('qr-zoom-canvas'), payload);
+        document.getElementById('qr-zoom-overlay').classList.add('open');
       }
       function openMyCardModal() {
         const s = state.settings;
@@ -4702,11 +5006,19 @@
         el.addEventListener('blur', fmt);
       });
       document.getElementById('btn-open-mycard').addEventListener('click', openMyCardModal);
-      document.getElementById('mc-qr-toggle').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-qr-mode]');
-        if (!btn) return;
-        myCardQrMode = btn.dataset.qrMode === 'instagram' ? 'instagram' : 'website';
-        updateMyCardQR();
+      document.getElementById('mc-qr-contact-btn').addEventListener('click', () => {
+        openQrZoom('Scan to save contact', getMyQrVCardText());
+      });
+      document.getElementById('mc-qr-ig-btn').addEventListener('click', () => {
+        const handle = normalizeIgHandle(state.settings.instagram);
+        openQrZoom('Scan to follow @' + handle, 'https://instagram.com/' + handle);
+      });
+      document.getElementById('mc-qr-web-btn').addEventListener('click', () => {
+        const webUrl = normalizeWebsiteUrl(state.settings.website);
+        openQrZoom('Scan to visit ' + formatWebsiteDisplay(webUrl), webUrl);
+      });
+      document.getElementById('qr-zoom-overlay').addEventListener('click', () => {
+        document.getElementById('qr-zoom-overlay').classList.remove('open');
       });
       function getMyShareDetailsText() {
         const s = state.settings;
